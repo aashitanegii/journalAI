@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --cream: #FAF7F0;       /* Handmade alabaster parchment paper */
+  --charcoal: #362E2E;    /* Cozy espresso charcoal for soft editorial focus */
+  --oak: #4A3E3E;         /* Rich dark espresso oak */
+  --amber: #C5A059;       /* Muted gold-amber coordinates */
+  --sienna: #B39174;      /* Cozy warm leather sienna */
+  --sage: #7B9675;        /* Calming herbal green */
+  --gold: #D4B26F;        /* Ethereal gold coordinates */
+  --lavender: #E4DFE8;
+  --periwinkle: #C8C3DB;
+  --pearl-aqua: #B0DDDE;
+  --wisteria-blue: #93B2D9;
+}
+
+html {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #E3FAF4;
+  color: var(--charcoal);
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--charcoal);
+  background-color: #FAF6EE;
+  background-image: 
+    radial-gradient(circle at 50% 50%, #FAF6EE 0%, #FAF0E6 20%, #F5EAE6 40%, #EFE8FA 65%, #E6EFEB 85%, #E3FAF4 100%);
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.text-serif {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-handwritten {
+  font-family: 'Caveat', cursive;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Washi Tape Scrapbook Accents - Pressed-flower style highlights */
+.washi-tape-left {
+  position: absolute;
+  top: -6px;
+  left: 16px;
+  width: 48px;
+  height: 15px;
+  background-color: rgba(245, 230, 210, 0.45);
+  border: 1.5px dashed rgba(197, 160, 89, 0.35);
+  transform: rotate(-8deg);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 1px 3px rgba(54, 46, 46, 0.02);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.washi-tape-right {
+  position: absolute;
+  top: -6px;
+  right: 16px;
+  width: 48px;
+  height: 15px;
+  background-color: rgba(245, 230, 210, 0.45);
+  border: 1.5px dashed rgba(197, 160, 89, 0.35);
+  transform: rotate(8deg);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 1px 3px rgba(54, 46, 46, 0.02);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Glassmorphism Card Transition & Hover Animations - Premium Ivory Parchment */
+.glass-scrapbook-card {
+  background: rgba(255, 253, 248, 0.78);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 1.75rem; /* Soft rounded-3xl coordinates */
+  box-shadow: 0 10px 32px 0 rgba(54, 46, 46, 0.04);
+  transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-scrapbook-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px 0 rgba(54, 46, 46, 0.08);
+}
+
+/* Custom Hide Scrollbar Utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Typography Scale System Base Alignments - Premium Editorial Aesthetics */
+h1, .text-page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 300; /* Ultra elegant light editorial serif */
+  color: var(--charcoal);
+  letter-spacing: -0.01em;
+}
+
+h2, h3, h4, .text-section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+
+body, p, .text-body {
+  font-family: 'Inter', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.7; /* Spacious line height for premium layout feel */
+  font-weight: 400;
+  color: var(--charcoal);
+}
+
+.text-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em; /* Broad space-tracking */
+  text-transform: uppercase;
+  color: rgba(54, 46, 46, 0.45);
+}
+
+.text-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  font-style: italic;
+  color: rgba(54, 46, 46, 0.5);
+  letter-spacing: 0.02em;
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "_id": "6a1d1ca6aa1d3a3005425610",
+    "name": "Sovereign User",
+    "email": "sovereign@example.com",
+    "password": "$2a$10$LSmT6PdQ7Hd4f5fxH5MKT.b8dTuQvZlg/PED6r6moH7BOXkIu4Y2e",
+    "createdAt": "2026-06-01T05:46:14.275Z"
+  }
+]

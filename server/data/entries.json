@@ -1,0 +1,381 @@
+[
+  {
+    "_id": "6a1d4035cbf7fc24ff57bb3a",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "date": "2026-05-26T08:17:57.937Z",
+    "operatingMode": "Builder Mode",
+    "moodToken": "Focused",
+    "abundanceReset": [
+      "coffee",
+      "rest"
+    ],
+    "narrativeChamber": {
+      "rawLog": "Felt highly driven today. Built the core database architecture for the new project. Kept focus sharp but skipped my evening wind-down because of structural excitement.",
+      "chaosVenting": "Felt anxious about the deadline, but channeled it into rapid prototyping.",
+      "elegantRewrite": "Channeled emotional pressure into tangible system architecture, building the foundation."
+    },
+    "innerCompass": {
+      "intuitiveReflection": "Maintained structural integrity this week.",
+      "symbolicMeaning": "I build clean structures while honoring my body's baseline.",
+      "seasonAnalysis": "High efficiency with slight recovery neglect."
+    },
+    "patternIntelligence": [
+      {
+        "category": "emotional trigger",
+        "insight": "Negative feedback triggers competitor comparison"
+      }
+    ],
+    "identityProofVault": [
+      "Coded 6 hours straight without screen distractions",
+      "Completed schema review on schedule"
+    ],
+    "strategicReset": {
+      "sleepRefinement": "Set strict bedtime alarms.",
+      "focusRefinement": "Deactivate chat notifications.",
+      "studyStrategy": "Focus on high-leverage refactorings first.",
+      "emotionalRegulation": "Grounding breath sequence."
+    },
+    "antiWasteMetrics": {
+      "meaningfulActions": [
+        "Coded schema",
+        "Completed documentation review",
+        "Drank 3L water"
+      ],
+      "avoidanceBehaviors": [
+        "Checked notifications 2 times"
+      ],
+      "efficiencyScore": 75
+    },
+    "shadowScan": {
+      "dominantEmotion": "excitement",
+      "reflection": "Operating from intense excitement can trigger slight structural neglect in sleep patterns."
+    },
+    "entrySeal": "⚡",
+    "keepsakePhoto": "",
+    "createdAt": "2026-06-01T08:17:57.945Z",
+    "updatedAt": "2026-06-01T08:17:57.945Z"
+  },
+  {
+    "_id": "6a1d4035cbf7fc24ff57bb3f",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "date": "2026-05-27T08:17:57.963Z",
+    "operatingMode": "Builder Mode",
+    "moodToken": "Calm",
+    "abundanceReset": [
+      "rest",
+      "movement"
+    ],
+    "narrativeChamber": {
+      "rawLog": "A quiet, deep integration day. Walked in nature, reviewed goals. Did not force coding output, which felt uncomfortable but necessary to avoid systemic fatigue.",
+      "chaosVenting": "Felt lazy when not outputting. Need to remember rest is a strategic mechanic, not avoidance.",
+      "elegantRewrite": "Protected energy reservoirs through deliberate restoration."
+    },
+    "innerCompass": {
+      "intuitiveReflection": "Maintained structural integrity this week.",
+      "symbolicMeaning": "Rest is a high-leverage mechanical priority.",
+      "seasonAnalysis": "High efficiency with slight recovery neglect."
+    },
+    "patternIntelligence": [
+      {
+        "category": "success habit",
+        "insight": "Pomodoro sequence breaks fatigue resistance"
+      }
+    ],
+    "identityProofVault": [
+      "Took a full 3-hour disconnected rest block",
+      "Completed emotional self-audit"
+    ],
+    "strategicReset": {
+      "sleepRefinement": "8 hours completed.",
+      "focusRefinement": "Keep workspace clean.",
+      "studyStrategy": "Focus on high-leverage refactorings first.",
+      "emotionalRegulation": "Grounding breath sequence."
+    },
+    "antiWasteMetrics": {
+      "meaningfulActions": [
+        "Nature walk integration",
+        "Reviewed strategic roadmap"
+      ],
+      "avoidanceBehaviors": [],
+      "efficiencyScore": 100
+    },
+    "shadowScan": {
+      "dominantEmotion": "pressure",
+      "reflection": "Felt guilty for resting, recognizing my core trigger that associates value purely with output."
+    },
+    "entrySeal": "🌙",
+    "keepsakePhoto": "",
+    "createdAt": "2026-06-01T08:17:57.965Z",
+    "updatedAt": "2026-06-01T08:17:57.965Z"
+  },
+  {
+    "_id": "6a1d4035cbf7fc24ff57bb43",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "date": "2026-05-28T08:17:57.978Z",
+    "operatingMode": "Builder Mode",
+    "moodToken": "Tired but disciplined",
+    "abundanceReset": [
+      "coffee"
+    ],
+    "narrativeChamber": {
+      "rawLog": "Fatigue was heavy in the morning. Pushed through the first 3 Pomodoros anyway. Cleaned up legacy CSS files and fixed authentication bugs. Slowly integrated momentum.",
+      "chaosVenting": "Woke up completely exhausted. Wanted to cancel all standups, but didn't.",
+      "elegantRewrite": "Maintained execution standards despite elevated biological fatigue."
+    },
+    "innerCompass": {
+      "intuitiveReflection": "Maintained structural integrity this week.",
+      "symbolicMeaning": "I execute with precision even when my emotional reserves are low.",
+      "seasonAnalysis": "High efficiency with slight recovery neglect."
+    },
+    "patternIntelligence": [
+      {
+        "category": "emotional trigger",
+        "insight": "Negative feedback triggers competitor comparison"
+      }
+    ],
+    "identityProofVault": [
+      "Showed up to standup on time",
+      "Resolved 3 blocker issues while tired"
+    ],
+    "strategicReset": {
+      "sleepRefinement": "Sleep was disrupted. Need warm bath.",
+      "focusRefinement": "Set blocks on tech blogs.",
+      "studyStrategy": "Focus on high-leverage refactorings first.",
+      "emotionalRegulation": "Grounding breath sequence."
+    },
+    "antiWasteMetrics": {
+      "meaningfulActions": [
+        "Resolved blockers",
+        "Cleaned up styling assets"
+      ],
+      "avoidanceBehaviors": [
+        "Spent 20 minutes scrolling tech blogs"
+      ],
+      "efficiencyScore": 67
+    },
+    "shadowScan": {
+      "dominantEmotion": "pressure",
+      "reflection": "Fatigue was triggering insecurity about output volume, which I countered with simple checklist completion."
+    },
+    "entrySeal": "⚡",
+    "keepsakePhoto": "",
+    "createdAt": "2026-06-01T08:17:57.980Z",
+    "updatedAt": "2026-06-01T08:17:57.980Z"
+  },
+  {
+    "_id": "6a1d4035cbf7fc24ff57bb47",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "date": "2026-05-29T08:17:57.990Z",
+    "operatingMode": "Builder Mode",
+    "moodToken": "Triumphant",
+    "abundanceReset": [
+      "coffee",
+      "movement"
+    ],
+    "narrativeChamber": {
+      "rawLog": "Absolute breakthrough today. Fixed the websocket sync issue and successfully tested the AI compiler service. Energy was radiant and highly infectious during reviews.",
+      "chaosVenting": "",
+      "elegantRewrite": "Celebrated a systemic breakthrough in core services."
+    },
+    "innerCompass": {
+      "intuitiveReflection": "Maintained structural integrity this week.",
+      "symbolicMeaning": "I anchor my architectural victories into my permanent identity.",
+      "seasonAnalysis": "High efficiency with slight recovery neglect."
+    },
+    "patternIntelligence": [
+      {
+        "category": "success habit",
+        "insight": "Pomodoro sequence breaks fatigue resistance"
+      }
+    ],
+    "identityProofVault": [
+      "Fixed the websocket blocker",
+      "Led the architecture meeting with absolute clarity"
+    ],
+    "strategicReset": {
+      "sleepRefinement": "Sleep was outstanding.",
+      "focusRefinement": "Continue with high-vibration schedule.",
+      "studyStrategy": "Focus on high-leverage refactorings first.",
+      "emotionalRegulation": "Grounding breath sequence."
+    },
+    "antiWasteMetrics": {
+      "meaningfulActions": [
+        "Shipped WebSocket sync",
+        "AI route testing completed",
+        "Lead review panel"
+      ],
+      "avoidanceBehaviors": [],
+      "efficiencyScore": 100
+    },
+    "shadowScan": {
+      "dominantEmotion": "hope",
+      "reflection": "Hope was the primary emotional driver, reducing resistance to difficult refactorings."
+    },
+    "entrySeal": "✨",
+    "keepsakePhoto": "",
+    "createdAt": "2026-06-01T08:17:57.992Z",
+    "updatedAt": "2026-06-01T08:17:57.992Z"
+  },
+  {
+    "_id": "6a1d4036cbf7fc24ff57bb4b",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "date": "2026-05-30T08:17:58.013Z",
+    "operatingMode": "Builder Mode",
+    "moodToken": "Overwhelmed",
+    "abundanceReset": [
+      "coffee"
+    ],
+    "narrativeChamber": {
+      "rawLog": "Too many concurrent demands. Received negative feedback on the client UI. Felt defensive and immediately wanted to isolate. Spent 2 hours looking at competitor apps instead of refactoring.",
+      "chaosVenting": "Felt like a complete imposter after the feedback. Wanted to throw the code away.",
+      "elegantRewrite": "Navigated intense negative feedback and internal comparison."
+    },
+    "innerCompass": {
+      "intuitiveReflection": "Maintained structural integrity this week.",
+      "symbolicMeaning": "Friction is simply raw data to refine my code.",
+      "seasonAnalysis": "High efficiency with slight recovery neglect."
+    },
+    "patternIntelligence": [
+      {
+        "category": "emotional trigger",
+        "insight": "Negative feedback triggers competitor comparison"
+      }
+    ],
+    "identityProofVault": [
+      "Acknowledged defensive triggers without lash-out",
+      "Drafted a constructive response to client feedback"
+    ],
+    "strategicReset": {
+      "sleepRefinement": "Disrupted sleep due to overthinking.",
+      "focusRefinement": "Block competitor links during core blocks.",
+      "studyStrategy": "Focus on high-leverage refactorings first.",
+      "emotionalRegulation": "Grounding breath sequence."
+    },
+    "antiWasteMetrics": {
+      "meaningfulActions": [
+        "Drafted feedback response"
+      ],
+      "avoidanceBehaviors": [
+        "Looked at competitors for 2 hours",
+        "Avoided database testing tasks"
+      ],
+      "efficiencyScore": 33
+    },
+    "shadowScan": {
+      "dominantEmotion": "comparison",
+      "reflection": "Comparison triggered fear of inadequacy, driving avoidance loops and competitor distractions."
+    },
+    "entrySeal": "🌙",
+    "keepsakePhoto": "",
+    "createdAt": "2026-06-01T08:17:58.014Z",
+    "updatedAt": "2026-06-01T08:17:58.014Z"
+  },
+  {
+    "_id": "6a1d4036cbf7fc24ff57bb4f",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "date": "2026-05-31T08:17:58.021Z",
+    "operatingMode": "Builder Mode",
+    "moodToken": "Disconnected",
+    "abundanceReset": [
+      "rest"
+    ],
+    "narrativeChamber": {
+      "rawLog": "Felt numb and detached from the vision today. Worked mechanically but lacked the intuitive drive. Completed routine admin tasks but delayed the core algorithm refactoring.",
+      "chaosVenting": "Just felt totally empty and uninspired. Questioned why I'm even building this.",
+      "elegantRewrite": "Maintained systemic baseline operations during a low-motivation cycle."
+    },
+    "innerCompass": {
+      "intuitiveReflection": "Maintained structural integrity this week.",
+      "symbolicMeaning": "I execute baseline functions even when uninspired.",
+      "seasonAnalysis": "High efficiency with slight recovery neglect."
+    },
+    "patternIntelligence": [
+      {
+        "category": "success habit",
+        "insight": "Pomodoro sequence breaks fatigue resistance"
+      }
+    ],
+    "identityProofVault": [
+      "Completed 4 administrative compliance tasks",
+      "Maintained professional boundaries during reviews"
+    ],
+    "strategicReset": {
+      "sleepRefinement": "Need earlier wind-down.",
+      "focusRefinement": "Schedule check-in with support.",
+      "studyStrategy": "Focus on high-leverage refactorings first.",
+      "emotionalRegulation": "Grounding breath sequence."
+    },
+    "antiWasteMetrics": {
+      "meaningfulActions": [
+        "Routine admin compliance",
+        "Answered all backlogged emails"
+      ],
+      "avoidanceBehaviors": [
+        "Delayed core algorithm refactoring",
+        "Extended lunch by 45 minutes"
+      ],
+      "efficiencyScore": 50
+    },
+    "shadowScan": {
+      "dominantEmotion": "loneliness",
+      "reflection": "Loneliness was quietly operating beneath, masquerading as simple boredom and technical fatigue."
+    },
+    "entrySeal": "🌸",
+    "keepsakePhoto": "",
+    "createdAt": "2026-06-01T08:17:58.022Z",
+    "updatedAt": "2026-06-01T08:17:58.022Z"
+  },
+  {
+    "_id": "6a1d4036cbf7fc24ff57bb53",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "date": "2026-06-01T08:17:58.028Z",
+    "operatingMode": "Builder Mode",
+    "moodToken": "Calm",
+    "abundanceReset": [
+      "movement"
+    ],
+    "narrativeChamber": {
+      "rawLog": "Returned to center. Refactored the core algorithm using a highly elegant modular structure. Accepted the previous client feedback constructively and updated the layouts to match. Feeling integrated.",
+      "chaosVenting": "A bit nervous about tomorrow's launch, but keeping my breathing steady.",
+      "elegantRewrite": "Returned to systemic focus and structured execution."
+    },
+    "innerCompass": {
+      "intuitiveReflection": "Maintained structural integrity this week.",
+      "symbolicMeaning": "I am the architect of my code and my inner state.",
+      "seasonAnalysis": "High efficiency with slight recovery neglect."
+    },
+    "patternIntelligence": [
+      {
+        "category": "emotional trigger",
+        "insight": "Negative feedback triggers competitor comparison"
+      }
+    ],
+    "identityProofVault": [
+      "Successfully refactored the algorithm",
+      "Finished UI adjustments based on feedback"
+    ],
+    "strategicReset": {
+      "sleepRefinement": "Set relaxing music before sleep.",
+      "focusRefinement": "Maintain clean, focused workspaces.",
+      "studyStrategy": "Focus on high-leverage refactorings first.",
+      "emotionalRegulation": "Grounding breath sequence."
+    },
+    "antiWasteMetrics": {
+      "meaningfulActions": [
+        "Refactored algorithm",
+        "UI layout adjustments",
+        "Drank 3.5L water"
+      ],
+      "avoidanceBehaviors": [],
+      "efficiencyScore": 100
+    },
+    "shadowScan": {
+      "dominantEmotion": "hope",
+      "reflection": "Hope and structured breathing successfully dissolved the residue of comparison and launch anxiety."
+    },
+    "entrySeal": "☀️",
+    "keepsakePhoto": "",
+    "createdAt": "2026-06-01T08:17:58.029Z",
+    "updatedAt": "2026-06-01T08:17:58.029Z"
+  }
+]

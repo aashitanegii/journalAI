@@ -1,0 +1,19 @@
+[
+  {
+    "_id": "6a1d3a61eb909253d07c4af9",
+    "name": "aashita",
+    "email": "ashnegi2222@gmail.com",
+    "password": "$2a$10$85SFeoHDTzkjx.uUp24hWO1c3.m7aj9nhUXi9kI/W7DJwSX/eCISW",
+    "createdAt": "2026-06-01T07:53:05.048Z",
+    "displayName": "aash",
+    "goals": [
+      "Ship JournalAI MVP and publish it publicly.",
+      "Become a stronger software engineer through consistent execution.",
+      "Build a reputation for keeping promises to myself."
+    ],
+    "currentFocus": "Building JournalAI into a living personal growth system while advancing my computer science career.",
+    "biggestChallenge": "Consuming instead of creating. I often spend time researching, planning, optimizing systems, and gathering ideas when I already know the next action. My challenge isn't lack of ambition or clarity—it's converting insight into consistent execution.",
+    "desiredIdentity": "A disciplined creator who turns vision into reality. A skilled software engineer, thoughtful builder, and self-led woman who keeps promises to herself, executes consistently, learns relentlessly, and creates meaningful work that improves lives. She doesn't just dream about the future—she builds it.",
+    "updatedAt": "2026-06-01T08:21:34.837Z"
+  }
+]

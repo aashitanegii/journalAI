@@ -1,0 +1,114 @@
+[
+  {
+    "_id": "6a1d4035cbf7fc24ff57bb3d",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Coded 6 hours straight without screen distractions",
+    "category": "discipline",
+    "entryDate": "2026-05-26T08:17:57.937Z",
+    "createdAt": "2026-06-01T08:17:57.955Z"
+  },
+  {
+    "_id": "6a1d4035cbf7fc24ff57bb3e",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Completed schema review on schedule",
+    "category": "discipline",
+    "entryDate": "2026-05-26T08:17:57.937Z",
+    "createdAt": "2026-06-01T08:17:57.961Z"
+  },
+  {
+    "_id": "6a1d4035cbf7fc24ff57bb41",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Took a full 3-hour disconnected rest block",
+    "category": "discipline",
+    "entryDate": "2026-05-27T08:17:57.963Z",
+    "createdAt": "2026-06-01T08:17:57.973Z"
+  },
+  {
+    "_id": "6a1d4035cbf7fc24ff57bb42",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Completed emotional self-audit",
+    "category": "discipline",
+    "entryDate": "2026-05-27T08:17:57.963Z",
+    "createdAt": "2026-06-01T08:17:57.976Z"
+  },
+  {
+    "_id": "6a1d4035cbf7fc24ff57bb45",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Showed up to standup on time",
+    "category": "discipline",
+    "entryDate": "2026-05-28T08:17:57.978Z",
+    "createdAt": "2026-06-01T08:17:57.987Z"
+  },
+  {
+    "_id": "6a1d4035cbf7fc24ff57bb46",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Resolved 3 blocker issues while tired",
+    "category": "discipline",
+    "entryDate": "2026-05-28T08:17:57.978Z",
+    "createdAt": "2026-06-01T08:17:57.989Z"
+  },
+  {
+    "_id": "6a1d4036cbf7fc24ff57bb49",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Fixed the websocket blocker",
+    "category": "discipline",
+    "entryDate": "2026-05-29T08:17:57.990Z",
+    "createdAt": "2026-06-01T08:17:58.011Z"
+  },
+  {
+    "_id": "6a1d4036cbf7fc24ff57bb4a",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Led the architecture meeting with absolute clarity",
+    "category": "discipline",
+    "entryDate": "2026-05-29T08:17:57.990Z",
+    "createdAt": "2026-06-01T08:17:58.012Z"
+  },
+  {
+    "_id": "6a1d4036cbf7fc24ff57bb4d",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Acknowledged defensive triggers without lash-out",
+    "category": "discipline",
+    "entryDate": "2026-05-30T08:17:58.013Z",
+    "createdAt": "2026-06-01T08:17:58.019Z"
+  },
+  {
+    "_id": "6a1d4036cbf7fc24ff57bb4e",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Drafted a constructive response to client feedback",
+    "category": "discipline",
+    "entryDate": "2026-05-30T08:17:58.013Z",
+    "createdAt": "2026-06-01T08:17:58.020Z"
+  },
+  {
+    "_id": "6a1d4036cbf7fc24ff57bb51",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Completed 4 administrative compliance tasks",
+    "category": "discipline",
+    "entryDate": "2026-05-31T08:17:58.021Z",
+    "createdAt": "2026-06-01T08:17:58.026Z"
+  },
+  {
+    "_id": "6a1d4036cbf7fc24ff57bb52",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Maintained professional boundaries during reviews",
+    "category": "discipline",
+    "entryDate": "2026-05-31T08:17:58.021Z",
+    "createdAt": "2026-06-01T08:17:58.028Z"
+  },
+  {
+    "_id": "6a1d4036cbf7fc24ff57bb55",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Successfully refactored the algorithm",
+    "category": "discipline",
+    "entryDate": "2026-06-01T08:17:58.028Z",
+    "createdAt": "2026-06-01T08:17:58.032Z"
+  },
+  {
+    "_id": "6a1d4036cbf7fc24ff57bb56",
+    "userId": "6a1d1ca6aa1d3a3005425610",
+    "proofText": "Finished UI adjustments based on feedback",
+    "category": "discipline",
+    "entryDate": "2026-06-01T08:17:58.028Z",
+    "createdAt": "2026-06-01T08:17:58.033Z"
+  }
+]
