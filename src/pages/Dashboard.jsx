@@ -137,7 +137,15 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
     ? (latestReflection?.gentleAffirmation || latestReflection?.tomorrowsInvitation || latestReflection?.guidance || "You're learning that progress comes from execution, not preparation.") 
     : 'Every sovereign story starts somewhere.'
   const finalStreak = hasData ? (scoreDetails.currentStreak || 1) : 1
-  const finalDayLine = `Day ${finalStreak} of showing up.`
+  const motivationalPhrases = [
+    `Day ${finalStreak} of showing up 🌸`,
+    "You're doing better than you think.",
+    "Small steps still count.",
+    "Keep going. You're building something.",
+    "Today's page is waiting for you.",
+    "One honest entry at a time."
+  ]
+  const finalDayLine = motivationalPhrases[new Date().getDate() % motivationalPhrases.length]
 
   const getGreeting = () => {
     const hours = new Date().getHours()
@@ -171,7 +179,7 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
         <div className="washi-tape-left" />
         <div className="space-y-2.5">
           <span className="text-[10px] font-bold tracking-[0.25em] text-[#C4A882] uppercase block select-none">
-            🌸 CURRENT ERA
+            🌸 THIS SEASON
           </span>
           <h3 className="text-[22px] font-serif text-[#362E2E] font-semibold leading-tight">
             {finalEraTitle}
@@ -212,9 +220,9 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
           </div>
         ) : (
           <div className="space-y-2">
-            <p className="text-[11px] font-bold text-charcoal/40 uppercase tracking-wider">You haven't written today yet.</p>
+            <p className="text-[11px] font-bold text-charcoal/40 uppercase tracking-wider">Your page is waiting for you 🌸</p>
             <p className="text-xs text-charcoal/50 leading-relaxed font-light max-w-xl">
-              Take a few minutes for yourself. Capture today's moments, thoughts, lessons, and little wins.
+              Take a few minutes for yourself. What's been on your mind today?
             </p>
           </div>
         )}

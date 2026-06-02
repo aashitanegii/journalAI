@@ -1131,7 +1131,7 @@ const REFLECTION_FALLBACK = {
                 {aiReflection.growthPattern && (
                   <div className="space-y-1 pt-1 text-left">
                     <span className="text-[10px] font-bold tracking-[0.2em] text-[#8AAB84] uppercase flex items-center gap-1.5 select-none">
-                      <span>🌱</span> Growth Pattern
+                      <span>🌱</span> Something I Noticed
                     </span>
                     <p className="text-sm font-serif italic text-charcoal/60 pl-2 leading-relaxed">
                       "{aiReflection.growthPattern}"
