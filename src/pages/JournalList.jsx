@@ -75,7 +75,7 @@ export default function JournalList({ onWriteFirstEntry }) {
       'March': 'Era of Navigating Ambiguity',
       'April': 'Era of Friction Resistance',
       'May': 'Era of Discipline under Stress',
-      'June': 'Era of Sovereign Building',
+      'June': 'Finding My Rhythm',
       'July': 'Era of Radiant Scaling',
       'August': 'Era of System Architecture',
       'September': 'Era of Leverage Actions',
@@ -131,7 +131,7 @@ export default function JournalList({ onWriteFirstEntry }) {
     return (
       <div className="py-20 text-center space-y-3">
         <div className="animate-spin h-8 w-8 border-4 border-amber border-t-transparent rounded-full mx-auto"></div>
-        <p className="text-sm font-serif italic text-charcoal/60">Opening Journal Vault...</p>
+        <p className="text-sm font-serif italic text-charcoal/60">Opening Memory Archive...</p>
       </div>
     )
   }
@@ -147,7 +147,7 @@ export default function JournalList({ onWriteFirstEntry }) {
         <div className="space-y-2.5">
           <h2 className="text-2xl font-serif text-charcoal leading-tight">Your story starts today.</h2>
           <p className="text-xs text-charcoal/50 leading-relaxed max-w-xs font-light">
-            Every sovereign story starts somewhere. Initialize your first daily log.
+            Every chapter starts with a single entry. Your future memories start here.
           </p>
         </div>
         <button
@@ -188,7 +188,7 @@ export default function JournalList({ onWriteFirstEntry }) {
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search through narratives and manifestation scripts..."
+          placeholder="Search through entries and reflections..."
           className="w-full bg-white/40 border border-charcoal/10 rounded-full pl-11 pr-4 py-3 text-sm text-charcoal outline-none shadow-xs placeholder-charcoal/30 focus:border-amber focus:bg-white transition-all duration-300"
         />
       </div>
@@ -271,7 +271,7 @@ export default function JournalList({ onWriteFirstEntry }) {
                         {/* Era Pill & Date */}
                         <div className="flex flex-wrap items-center gap-2 text-[10px] text-charcoal/50">
                           <span className="bg-[#8AAB84]/15 text-[#8AAB84] border border-[#8AAB84]/20 px-2 py-0.5 rounded-full font-medium">
-                            {entry.operatingMode || 'Era of Sovereign Building'}
+                            {entry.operatingMode || 'Active Season'}
                           </span>
                           <span className="font-light">
                             {getSerifDate(entry.date)}
@@ -384,22 +384,22 @@ export default function JournalList({ onWriteFirstEntry }) {
                           {/* Identity Garden */}
                           {entry.identityProofVault && entry.identityProofVault.length > 0 && (
                             <div className="space-y-1.5">
-                              <span className="text-[9px] font-bold tracking-widest text-[#D4AF37] uppercase block">Identity Garden proofs</span>
-                              <div className="space-y-1">
-                                {entry.identityProofVault.map((proof, i) => (
-                                  <div key={i} className="text-xs text-charcoal/80 flex items-center gap-1.5">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]"></span>
-                                    <span>{proof}</span>
-                                  </div>
-                                ))}
+                              <span className="text-[9px] font-bold tracking-widest text-[#D4AF37] uppercase block">Proof I'm Growing</span>
+                          <div className="space-y-1">
+                            {entry.identityProofVault.map((proof, i) => (
+                              <div key={i} className="text-xs text-charcoal/80 flex items-center gap-1.5">
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]"></span>
+                                <span>{proof}</span>
                               </div>
+                            ))}
+                          </div>
                             </div>
                           )}
 
-                          {/* Growth Signals */}
+                          {/* Daily Rhythms */}
                           {entry.strategicReset && (entry.strategicReset.sleepRefinement || entry.strategicReset.focusRefinement) && (
                             <div className="space-y-1.5">
-                              <span className="text-[9px] font-bold tracking-widest text-[#8AAB84] uppercase block">Growth Signals</span>
+                              <span className="text-[9px] font-bold tracking-widest text-[#8AAB84] uppercase block">Today's Progress</span>
                               <div className="grid grid-cols-2 gap-2 text-[10px] text-charcoal/70">
                                 {entry.strategicReset.sleepRefinement && (
                                   <div>

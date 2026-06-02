@@ -137,12 +137,12 @@ router.post('/transform', auth, async (req, res) => {
 
     if (!result) {
       return res.json({
-        elegantRewrite: `[Objective Alignment Log] ${rawLog.slice(0, 100)}...`,
+        elegantRewrite: `Today's chapter written...`,
         patternIntelligence: [
-          { category: 'success habit', insight: 'Logged baseline narrative in the citadel.' }
+          { category: 'success habit', insight: 'Wrote daily entry.' }
         ],
-        shadowPrompt: 'What emotional operations are secretly guiding your behaviors today?',
-        weeklyTheme: 'Algorithmic Integration Baseline'
+        shadowPrompt: 'What made today beautiful or challenging?',
+        weeklyTheme: 'A Day of Reflection'
       })
     }
 
@@ -150,12 +150,12 @@ router.post('/transform', auth, async (req, res) => {
   } catch (error) {
     console.error(error)
     res.json({
-      elegantRewrite: `[Objective Alignment Log] ${rawLog.slice(0, 100)}...`,
+      elegantRewrite: `Today's chapter written...`,
       patternIntelligence: [
-        { category: 'success habit', insight: 'Logged baseline narrative in the citadel.' }
+        { category: 'success habit', insight: 'Wrote daily entry.' }
       ],
-      shadowPrompt: 'What emotional operations are secretly guiding your behaviors today?',
-      weeklyTheme: 'Algorithmic Integration Baseline'
+      shadowPrompt: 'What made today beautiful or challenging?',
+      weeklyTheme: 'A Day of Reflection'
     })
   }
 })
@@ -220,28 +220,28 @@ router.post('/era-name', auth, async (req, res) => {
   try {
     const { entries = [] } = req.body
     if (entries.length === 0) {
-      return res.json({ eraName: 'Era of New Beginnings' })
+      return res.json({ eraName: 'A New Beginning' })
     }
 
     const moods = entries.map(e => e.moodToken).filter(Boolean)
 
-    let eraName = 'Era of Sovereign Building'
+    let eraName = 'Finding My Rhythm'
     if (moods.includes('Triumphant')) {
-      eraName = 'Era of System Synthesis'
+      eraName = 'Quiet Progress'
     } else if (moods.includes('Overwhelmed')) {
-      eraName = 'Era of Resilience Under Stress'
+      eraName = 'Showing Up Anyway'
     } else if (moods.includes('Focused')) {
-      eraName = 'Era of Extreme Focus'
+      eraName = 'Quiet Progress'
     } else if (moods.includes('Calm')) {
-      eraName = 'Era of Intentional Composure'
+      eraName = 'Learning Consistency'
     } else if (moods.includes('Tired but disciplined')) {
-      eraName = 'Era of Mechanical Persistence'
+      eraName = 'Choosing Action'
     }
 
     res.json({ eraName })
   } catch (err) {
     console.error(err)
-    res.json({ eraName: 'Era of Sovereign Building' })
+    res.json({ eraName: 'Finding My Rhythm' })
   }
 })
 

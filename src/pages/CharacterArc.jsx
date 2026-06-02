@@ -27,13 +27,13 @@ export default function CharacterArc() {
   // Fallback era names based on index or mood patterns
   const getClientFallbackEra = (items, index) => {
     const moods = items.map(i => i.moodToken).filter(Boolean)
-    if (moods.includes('Triumphant')) return 'Era of System Synthesis'
-    if (moods.includes('Focused')) return 'Era of Extreme Focus'
-    if (moods.includes('Calm')) return 'Era of Intentional Composure'
-    if (moods.includes('Tired but disciplined')) return 'Era of Mechanical Persistence'
-    if (moods.includes('Overwhelmed')) return 'Era of Resilience Under Stress'
+    if (moods.includes('Triumphant')) return 'Finding My Rhythm'
+    if (moods.includes('Focused')) return 'Quiet Progress'
+    if (moods.includes('Calm')) return 'Learning Consistency'
+    if (moods.includes('Tired but disciplined')) return 'Showing Up Anyway'
+    if (moods.includes('Overwhelmed')) return 'Choosing Action'
     
-    const defaults = ['Discipline Rising', 'Builder Era', 'Finding Your Ground']
+    const defaults = ['Learning Consistency', 'Choosing Action', 'Finding My Rhythm']
     return defaults[index % defaults.length]
   }
 
@@ -105,33 +105,33 @@ export default function CharacterArc() {
       'Overwhelmed': '🌙',
       'Disconnected': '🦋'
     }
-    return emojis[dominantMood] || '👑'
+    return emojis[dominantMood] || '🌸'
   }
 
   const getEraSentence = (dominantMood) => {
     const sentences = {
-      'Calm': 'This season is teaching you to build from a baseline of restoration and emotional composure.',
-      'Focused': 'A highly technical period characterized by extreme output, clean logic, and minimal screen distractions.',
-      'Overwhelmed': 'A resilient calibration era, where external critique and stress friction are transformed into strategic growth signals.',
-      'Triumphant': 'A high-velocity breakthrough cycle, anchoring major systemic victories into your permanent identity.',
-      'Disconnected': 'An integration rest cycle, learning to execute baseline administrative operations even during low-motivation curves.',
-      'Tired but disciplined': 'An era of mechanical persistence, showing up to execute core architectures despite elevated biological fatigue.'
+      'Calm': 'A quiet, peaceful week of grounding yourself and writing your thoughts.',
+      'Focused': 'A week of deep focus, clarity, and steady progress on your goals.',
+      'Overwhelmed': 'A challenging week where you showed up anyway and found your way through.',
+      'Triumphant': 'A week of little wins and major breakthroughs that made you smile.',
+      'Disconnected': 'A gentle week of resting, recharging, and taking things one day at a time.',
+      'Tired but disciplined': 'A week of showing up anyway, even when you were tired, choosing progress over perfection.'
     }
-    return sentences[dominantMood] || 'A dynamic calibration season of self-discovery, building premium digital tools and sovereign character.'
+    return sentences[dominantMood] || 'A beautiful season of self-discovery, capturing your days and growing through reflection.'
   }
 
   // Placeholders when no entries exist yet
   const placeholders = [
-    { label: 'Era of Finding Your Ground', dates: 'MAY 11 - MAY 17, 2026', proofs: ['Established daily registry', 'Noted initial shadow loops'], mood: 'Calm' },
-    { label: 'Era of Builder Expansion', dates: 'MAY 18 - MAY 24, 2026', proofs: ['Designed database fallbacks', 'Logged 6 hours straight code'], mood: 'Focused' },
-    { label: 'Era of Discipline Rising', dates: 'MAY 25 - MAY 31, 2026', proofs: ['Resolved WebSocket blockers', 'Met client feedback composed'], mood: 'Triumphant' }
+    { label: 'Finding My Rhythm', dates: 'MAY 11 - MAY 17, 2026', proofs: ['Started daily reflections', 'Noted initial patterns'], mood: 'Calm' },
+    { label: 'Quiet Progress', dates: 'MAY 18 - MAY 24, 2026', proofs: ['Focused on what matters', 'Wrote for 6 days straight'], mood: 'Focused' },
+    { label: 'Learning Consistency', dates: 'MAY 25 - MAY 31, 2026', proofs: ['Celebrated little wins', 'Showed up composed'], mood: 'Triumphant' }
   ]
 
   if (loading) {
     return (
       <div className="py-20 flex flex-col items-center justify-center space-y-4 text-center">
         <div className="animate-spin h-8 w-8 border-4 border-amber border-t-transparent rounded-full"></div>
-        <p className="text-sm font-serif italic text-charcoal/50">Compiling Character Arc timeline...</p>
+        <p className="text-sm font-serif italic text-charcoal/50">Drawing your growth timeline...</p>
       </div>
     )
   }
@@ -139,15 +139,15 @@ export default function CharacterArc() {
   return (
     <div className="space-y-10 animate-fadeIn text-left max-w-xl mx-auto pt-4">
       <div className="space-y-2 text-left">
-        <span className="font-handwritten text-xl text-amber leading-none block">Trajectory Architecture</span>
+        <span className="font-handwritten text-xl text-amber leading-none block">🌱 About You</span>
         <div className="flex items-center gap-2 pt-1">
-          <h2 className="text-3xl font-serif text-charcoal font-light">Character Arc Timeline</h2>
+          <h2 className="text-3xl font-serif text-charcoal font-light">Your Growth Timeline</h2>
           <svg className="w-5 h-5 text-[#75C9C8] animate-pulse shrink-0" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 3 C12 8.5 15.5 12 21 12 C15.5 12 12 15.5 12 21 C12 15.5 8.5 12 3 12 C8.5 12 12 8.5 12 3 Z" />
           </svg>
         </div>
         <p className="text-xs text-charcoal/60 font-light leading-relaxed">
-          A chronologically grouped timeline of your cognitive progressions, tracking how your micro-victories build into cohesive development Eras.
+          A look back at your journey, tracking how your daily entries and small moments build into beautiful seasons of growth.
         </p>
       </div>
 
@@ -164,7 +164,7 @@ export default function CharacterArc() {
                 <div className="bg-white/50 border border-charcoal/5 border-l-[3px] border-l-[#A7D7B5] rounded-2xl p-5 shadow-xs space-y-2.5">
                   <div className="space-y-1">
                     <h4 className="text-[18px] font-serif font-medium text-charcoal leading-tight pr-6">
-                      👑 {p.label}
+                    🌸 {p.label}
                     </h4>
                     <span className="text-[10px] font-bold tracking-wider text-amber/80 uppercase block">
                       {p.dates}
@@ -194,7 +194,7 @@ export default function CharacterArc() {
           <div className="text-center space-y-2 pt-6 select-none animate-fadeIn">
             <p className="font-handwritten text-2xl text-amber font-semibold block leading-tight">"Your garden begins with a single seed."</p>
             <p className="text-xs text-charcoal/50 leading-relaxed max-w-xs mx-auto font-light">
-              Keep logging to build your era timeline. Initialize daily intention and chapter logs inside Today's Citadel to chart your dynamic character arc.
+              Keep writing to build your timeline. Capture your moments, thoughts, and little wins on your home screen to see your growth.
             </p>
           </div>
         </div>

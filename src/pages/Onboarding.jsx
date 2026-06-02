@@ -17,19 +17,19 @@ export default function Onboarding({ onComplete }) {
 
   const nextSlide = () => {
     if (slide === 0 && !displayName.trim()) {
-      setError('A name is required to initialize your registry.')
+      setError('A name is required to set up your profile.')
       return
     }
     if (slide === 1 && !currentFocus.trim()) {
-      setError('Please specify your current active focus.')
+      setError('Please specify your current focus.')
       return
     }
     if (slide === 2 && !biggestChallenge.trim()) {
-      setError('Acknowledging your biggest challenge is key to structural re-framing.')
+      setError('Acknowledging your biggest challenge is key to growing through reflection.')
       return
     }
     if (slide === 3 && !desiredIdentity.trim()) {
-      setError('Define your target archetype to track daily proofs.')
+      setError("Please describe the version of yourself you're growing into.")
       return
     }
 
@@ -59,7 +59,7 @@ export default function Onboarding({ onComplete }) {
 
   const handleFinish = async () => {
     if (goals.length === 0) {
-      setError('Set at least one high-leverage strategic goal.')
+      setError('Set at least one goal to get started.')
       return
     }
 
@@ -94,8 +94,8 @@ export default function Onboarding({ onComplete }) {
         {/* Top Header */}
         <div className="flex justify-between items-center border-b border-charcoal/5 pb-4">
           <div>
-            <p className="text-[11px] md:text-[12px] font-bold tracking-[0.15em] text-amber uppercase">Citadel Registry</p>
-            <h2 className="text-[10px] md:text-[11px] font-serif italic text-charcoal/60">Establishing Sovereign Era</h2>
+            <p className="text-[11px] md:text-[12px] font-bold tracking-[0.15em] text-amber uppercase">Welcome to Havendew</p>
+            <h2 className="text-[10px] md:text-[11px] font-serif italic text-charcoal/60">Let's set up your space</h2>
           </div>
           <span className="text-[11px] md:text-[12px] font-bold tracking-wider text-amber uppercase">Step {slide + 1} of 5</span>
         </div>
@@ -120,10 +120,10 @@ export default function Onboarding({ onComplete }) {
           {slide === 0 && (
             <div className="space-y-4">
               <h3 className="text-[28px] md:text-[32px] font-serif font-light leading-tight text-charcoal">
-                What name should the Citadel register you under?
+                What name should we call you? 🌸
               </h3>
               <p className="text-[14px] md:text-[16px] text-charcoal/70 font-normal leading-relaxed">
-                Your sovereign vault is secure and private. Let's start with your display name or how you wish to be greeted at dawn.
+                Your journal is a safe, private space. Let's start with your name.
               </p>
               <input
                 type="text"
@@ -140,15 +140,15 @@ export default function Onboarding({ onComplete }) {
           {slide === 1 && (
             <div className="space-y-4">
               <h3 className="text-[28px] md:text-[32px] font-serif font-light leading-tight text-charcoal">
-                What is your active focus or season of life?
+                What is your current focus? 🌱
               </h3>
               <p className="text-[14px] md:text-[16px] text-charcoal/70 font-normal leading-relaxed">
-                Every Sovereign operates in a distinct season. Define your current primary building blocks (E.g. Shipping Sovereign UI V2, studying for architecture license, quiet recovery cycle).
+                What season of life are you in right now? Describe your primary projects, learning goals, or current state of mind (e.g. learning to paint, finishing a coding project, taking time to rest).
               </p>
               <textarea
                 value={currentFocus}
                 onChange={(e) => setCurrentFocus(e.target.value)}
-                placeholder="E.g. Engineering Havendew UI upgrades for hackathon shipment..."
+                placeholder="E.g. Building beautiful web experiences, practicing mindfulness..."
                 className="w-full h-24 bg-white/40 border border-charcoal/10 rounded-xl px-4 py-3 text-sm text-charcoal outline-none focus:border-amber focus:bg-white resize-none transition-all"
                 required
               />
@@ -158,15 +158,15 @@ export default function Onboarding({ onComplete }) {
           {slide === 2 && (
             <div className="space-y-4">
               <h3 className="text-[28px] md:text-[32px] font-serif font-light leading-tight text-charcoal">
-                What is the biggest obstacle draining your focus?
+                What's your biggest challenge lately?
               </h3>
               <p className="text-[14px] md:text-[16px] text-charcoal/70 font-normal leading-relaxed">
-                Acknowledge your core friction point honestly. Our AI uses this pattern to calibrate daily shadow prompts and weekly trajectory audits.
+                What's getting in your way? Be honest—acknowledging what is tough is the first step toward getting past it.
               </p>
               <textarea
                 value={biggestChallenge}
                 onChange={(e) => setBiggestChallenge(e.target.value)}
-                placeholder="E.g. Getting deflated by customer reviews and scrolling competitor pages..."
+                placeholder="E.g. Finding time to focus, getting distracted by my phone..."
                 className="w-full h-24 bg-white/40 border border-charcoal/10 rounded-xl px-4 py-3 text-sm text-charcoal outline-none focus:border-amber focus:bg-white resize-none transition-all"
                 required
               />
@@ -176,16 +176,16 @@ export default function Onboarding({ onComplete }) {
           {slide === 3 && (
             <div className="space-y-4">
               <h3 className="text-[28px] md:text-[32px] font-serif font-light leading-tight text-charcoal">
-                Who are you becoming? Define your target archetype.
+                Who are you becoming? 💫
               </h3>
               <p className="text-[14px] md:text-[16px] text-charcoal/70 font-normal leading-relaxed">
-                This is your target identity structure. We will collect everyday evidence and compute your live Identity Score against this standard.
+                Describe the version of yourself you're growing into—your future self (e.g. a creative builder, a compassionate friend, someone who practices consistency).
               </p>
               <input
                 type="text"
                 value={desiredIdentity}
                 onChange={(e) => setDesiredIdentity(e.target.value)}
-                placeholder="E.g. Systematic Structural Leader, High-Resilience Builder"
+                placeholder="E.g. A mindful creator, a resilient developer, an active learner"
                 className="w-full bg-white/40 border border-charcoal/10 rounded-xl px-4 py-3 text-sm text-charcoal outline-none focus:border-amber focus:bg-white transition-all"
                 required
               />
@@ -195,10 +195,10 @@ export default function Onboarding({ onComplete }) {
           {slide === 4 && (
             <div className="space-y-4">
               <h3 className="text-[28px] md:text-[32px] font-serif font-light leading-tight text-charcoal">
-                Set 3 high-leverage targets for this Sovereign Era.
+                What are some goals you're working toward? 🌿
               </h3>
               <p className="text-[14px] md:text-[16px] text-charcoal/70 font-normal leading-relaxed">
-                What daily or weekly milestones prove your commitment? Input your targets below to anchor them.
+                List a few goals you'd like to make progress on. Let's add at least one to get started.
               </p>
               
               <div className="flex gap-2">
@@ -207,7 +207,7 @@ export default function Onboarding({ onComplete }) {
                   value={newGoal}
                   onChange={(e) => setNewGoal(e.target.value)}
                   onKeyDown={handleAddGoal}
-                  placeholder="E.g. Clean refactoring of legacy code structure"
+                  placeholder="E.g. Write daily entries, study for 30 minutes, stretch every morning"
                   className="w-full bg-white/40 border border-charcoal/10 rounded-xl px-4 py-2.5 text-xs outline-none focus:border-amber focus:bg-white transition-all"
                 />
                 <button
@@ -222,7 +222,7 @@ export default function Onboarding({ onComplete }) {
               {/* Goal Badges */}
               <div className="flex flex-wrap gap-2 pt-2 min-h-[50px]">
                 {goals.length === 0 ? (
-                  <p className="text-xs text-charcoal/30 italic">No targets declared yet...</p>
+                  <p className="text-xs text-charcoal/30 italic">No goals set yet...</p>
                 ) : (
                   goals.map((goal, idx) => (
                     <span 
@@ -278,7 +278,7 @@ export default function Onboarding({ onComplete }) {
                 <div className="animate-spin rounded-full h-4 w-4 border-2 border-charcoal border-t-transparent"></div>
               ) : (
                 <>
-                  <span>Initialize Vault</span>
+                  <span>Enter Journal</span>
                   <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                   </svg>

@@ -40,5 +40,70 @@
     "createdAt": "2026-06-01T07:56:45.797Z",
     "updatedAt": "2026-06-01T08:25:07.597Z",
     "entrySeal": "✨"
+  },
+  {
+    "_id": "6a1e911348e2f33103a07e9c",
+    "userId": "6a1d3a61eb909253d07c4af9",
+    "date": "2026-06-02T08:15:15.648Z",
+    "operatingMode": "Exam War Room",
+    "moodToken": "Focused",
+    "abundanceReset": [],
+    "narrativeChamber": {
+      "rawLog": "Today felt like one of those builder days where a lot happened behind the scenes.\n\nI spent a big part of the day refining Havendew and figuring out what it actually wants to become. At first I was focused on making it feel powerful, but then I realized something important: people don't open a journal because they want analytics or complicated frameworks. They open it because they want to understand themselves.\n\nThat realization changed how I looked at almost every screen. I started simplifying language, making things warmer, and focusing more on writing than analysis. Instead of trying to create a productivity machine, I'm creating a place someone would actually want to return to every day.\n\nI also spent time reviewing layouts, fixing design issues, improving the flow of the dashboard, and thinking deeply about the user experience. It felt less like coding and more like shaping an atmosphere.\n\nThere are still things to improve, but for the first time I can really see the vision. The app feels closer to being a real product rather than just another project.",
+      "chaosVenting": "",
+      "elegantRewrite": "Today held something worth writing down. That alone is evidence of someone paying attention to their own life. You are constructing a life of intent, brick by brick, even when the progress is quiet."
+    },
+    "innerCompass": {
+      "intuitiveReflection": "",
+      "symbolicMeaning": "",
+      "seasonAnalysis": ""
+    },
+    "patternIntelligence": [],
+    "identityProofVault": [],
+    "strategicReset": {
+      "sleepRefinement": "",
+      "focusRefinement": "",
+      "studyStrategy": "",
+      "emotionalRegulation": ""
+    },
+    "antiWasteMetrics": {
+      "meaningfulActions": [],
+      "avoidanceBehaviors": [],
+      "efficiencyScore": 0
+    },
+    "shadowScan": {
+      "dominantEmotion": "fear",
+      "reflection": ""
+    },
+    "entrySeal": "",
+    "keepsakePhoto": "[]",
+    "gratitudeText": "• My summer break giving me space to build something exciting.\n• The progress I've made on Havendew today.\n• Having the freedom to turn an idea into a real product.\n• Coffee, music, and a quiet workspace.\n• Every conversation that helped me improve the app.\n• The fact that I'm entering third year with a much clearer mindset than before.",
+    "whatILearned": "A product becomes stronger when it solves a simple human need instead of trying to sound intelligent.\nPeople don't need more complexity. They need clarity, warmth, and a reason to return. The best experiences often feel effortless because a lot of thought was put into removing unnecessary friction.",
+    "affirmations": [
+      "Every small improvement compounds into something remarkable."
+    ],
+    "snapshots": [
+      {
+        "snapshotType": "Win",
+        "content": "🏆 Win: Simplified Havendew's identity and made the experience feel more human."
+      }
+    ],
+    "aiReflection": {
+      "theme": "A Day of Quiet Sovereign Building",
+      "guidance": "Today held something worth writing down. That alone is evidence of someone paying attention to their own life. You are constructing a life of intent, brick by brick, even when the progress is quiet.",
+      "growthPattern": "Sovereign persistence through administrative and cognitive iterations.",
+      "tomorrowsInvitation": "What quiet victory from today will you carry into tomorrow?",
+      "gentleAffirmation": "You showed up for your vision today. That alone is enough.",
+      "futureSelfLetter": "You're going to be grateful you kept building even when the vision felt larger than your immediate skills. The version of you reading this months from now won't remember every small obstacle. She'll remember that you stayed.",
+      "shadowPrompt": "What truth did you leave unwritten today to protect your composure?",
+      "patternTags": [
+        "persistence",
+        "intentional-rest",
+        "building"
+      ],
+      "identityNote": "Someone who consistently returns to their center."
+    },
+    "createdAt": "2026-06-02T08:15:15.648Z",
+    "updatedAt": "2026-06-02T08:26:25.854Z"
   }
 ]

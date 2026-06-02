@@ -155,7 +155,7 @@ export default function VisualTrajectory() {
     return (
       <div className="py-20 flex flex-col items-center justify-center space-y-4 text-center">
         <div className="animate-spin h-8 w-8 border-4 border-amber border-t-transparent rounded-full"></div>
-        <p className="text-sm font-serif italic text-charcoal/50">Opening visual vaults...</p>
+        <p className="text-sm font-serif italic text-charcoal/50">Opening reflection charts...</p>
       </div>
     )
   }
@@ -177,7 +177,7 @@ export default function VisualTrajectory() {
   return (
     <div className="space-y-8 animate-fadeIn text-left max-w-xl mx-auto pt-4">
       <div className="space-y-2 text-left">
-        <span className="font-handwritten text-xl text-amber leading-none block">Trajectory Analytics</span>
+        <span className="font-handwritten text-xl text-amber leading-none block">Weekly Patterns</span>
         <div className="flex items-center gap-2 pt-1">
           <h2 className="text-3xl font-serif text-charcoal font-light">Visual Trajectory</h2>
           <svg className="w-5 h-5 text-[#75C9C8] animate-pulse shrink-0" viewBox="0 0 24 24" fill="currentColor">
@@ -185,7 +185,7 @@ export default function VisualTrajectory() {
           </svg>
         </div>
         <p className="text-xs text-charcoal/60 font-light leading-relaxed">
-          Interactive charts rendering your cumulative character proofs, logging consistency, and energy integration trends.
+          A visualization of your journaling rhythm, energy trends, and small moments of growth.
         </p>
       </div>
 
@@ -193,7 +193,7 @@ export default function VisualTrajectory() {
         
         {/* Section 1: Mood Trend (LineChart) */}
         <div className="bg-[#FAF9F6]/80 border border-charcoal/10 rounded-2xl p-5 space-y-3 shadow-xs">
-          <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/40 uppercase block">MOOD TREND</span>
+          <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/40 uppercase block">MOOD FLOW</span>
           <div className="h-44 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={moodTrend} margin={{ top: 10, right: 10, left: 10, bottom: 0 }}>
@@ -231,7 +231,7 @@ export default function VisualTrajectory() {
 
         {/* Section 2: Consistency Bar (BarChart) */}
         <div className="bg-[#FAF9F6]/80 border border-charcoal/10 rounded-2xl p-5 space-y-3 shadow-xs">
-          <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/40 uppercase block">CONSISTENCY (LOGS / WEEK)</span>
+          <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/40 uppercase block">JOURNALING RHYTHM (ENTRIES / WEEK)</span>
           <div className="h-40 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={consistency} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
@@ -264,7 +264,7 @@ export default function VisualTrajectory() {
 
         {/* Section 3: Identity Proof Growth (AreaChart) */}
         <div className="bg-[#FAF9F6]/80 border border-charcoal/10 rounded-2xl p-5 space-y-3 shadow-xs">
-          <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/40 uppercase block">IDENTITY PROOF GROWTH (CUMULATIVE)</span>
+          <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/40 uppercase block">MOMENTS OF GROWTH (CUMULATIVE)</span>
           <div className="h-44 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={proofGrowth} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
@@ -304,8 +304,8 @@ export default function VisualTrajectory() {
         {/* Section 4: Dominant Emotional Themes (Horizontal Bar List) */}
         <div className="bg-[#FAF9F6]/80 border border-charcoal/10 rounded-2xl p-5 space-y-4 shadow-xs text-left">
           <div>
-            <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/40 uppercase block">DOMINANT EMOTIONAL THEMES</span>
-            <p className="text-[10px] text-charcoal/50 font-light mt-0.5">Top primary mood anchors aggregated from your reflection history.</p>
+            <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/40 uppercase block">DOMINANT MOODS</span>
+            <p className="text-[10px] text-charcoal/50 font-light mt-0.5">Your most frequent moods recorded in your journal.</p>
           </div>
 
           <div className="space-y-3">

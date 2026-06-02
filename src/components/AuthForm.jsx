@@ -45,10 +45,10 @@ export default function AuthForm() {
         <div className="text-center">
           <p className="text-[11px] font-bold tracking-[0.3em] text-amber uppercase">Havendew</p>
           <h1 className="mt-2 text-4xl font-serif font-light text-charcoal tracking-wide">
-            {mode === 'login' ? 'SOVEREIGN' : 'ENTER CITADEL'}
+            {mode === 'login' ? 'HAVENDEW 🌸' : 'BEGIN JOURNALING'}
           </h1>
           <p className="mt-2 text-xs text-charcoal/50 font-light max-w-xs mx-auto leading-relaxed">
-            Premium identity architecture & cognitive analysis journaling.
+            A beautiful space to write, reflect, and understand yourself.
           </p>
         </div>
 
@@ -86,7 +86,7 @@ export default function AuthForm() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold tracking-[0.1em] text-charcoal/50 uppercase">Sovereign Password</label>
+            <label className="block text-xs font-bold tracking-[0.1em] text-charcoal/50 uppercase">Password</label>
             <input
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -105,7 +105,7 @@ export default function AuthForm() {
             {loading ? (
               <div className="animate-spin rounded-full h-4 w-4 border-2 border-[#FAF9F6] border-t-transparent"></div>
             ) : (
-              mode === 'login' ? 'Enter Citadel' : 'Initialize Vault'
+              mode === 'login' ? 'Log In' : 'Sign Up'
             )}
           </button>
         </form>
@@ -119,7 +119,7 @@ export default function AuthForm() {
             }}
             className="text-xs text-amber font-bold tracking-wider hover:text-gold uppercase transition-colors"
           >
-            {mode === 'login' ? 'Establish new sovereign vault' : 'Citadel gatehouse (Back to login)'}
+            {mode === 'login' ? 'Create an account' : 'Already have an account? Log In'}
           </button>
         </div>
       </div>

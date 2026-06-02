@@ -83,7 +83,7 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
       },
       identityProofVault: updatedProofs,
       narrativeChamber: {
-        rawLog: todayEntry?.narrativeChamber?.rawLog || 'Draft entry started from Dashboard Citadel.',
+        rawLog: todayEntry?.narrativeChamber?.rawLog || 'Draft entry started from Dashboard.',
         chaosVenting: todayEntry?.narrativeChamber?.chaosVenting || '',
         elegantRewrite: todayEntry?.narrativeChamber?.elegantRewrite || ''
       }
@@ -153,10 +153,10 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
       <div className="space-y-1 text-left">
         <p className="font-handwritten text-2xl text-amber leading-none">{formattedDate}</p>
         <h2 className="text-xl font-serif text-charcoal tracking-wide mt-1">
-          {getGreeting()}, {user?.displayName || user?.name || 'Sovereign'}
+          {getGreeting()}, {user?.displayName || user?.name || 'Friend'} 🌸
         </h2>
         <p className="text-xs text-[#362E2E]/45 tracking-wider uppercase font-semibold select-none pt-0.5">
-          What evidence did you create today?
+          What do you want to remember about today?
         </p>
       </div>
 
@@ -214,7 +214,7 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
           <div className="space-y-2">
             <p className="text-[11px] font-bold text-charcoal/40 uppercase tracking-wider">You haven't written today yet.</p>
             <p className="text-xs text-charcoal/50 leading-relaxed font-light max-w-xl">
-              Take 5 minutes to ground yourself, log your gratitude, snapshots, and record evidence of the woman you are building.
+              Take a few minutes for yourself. Capture today's moments, thoughts, lessons, and little wins.
             </p>
           </div>
         )}
@@ -255,7 +255,7 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
 
           <div className="space-y-1.5 pt-2 border-t border-charcoal/5">
             <div className="flex justify-between text-[11px] text-charcoal/50 font-light">
-              <span>Energy Integration Index</span>
+              <span>Current Energy Flow</span>
               <span>{mood ? '85%' : '0%'}</span>
             </div>
             <div className="h-1.5 w-full bg-charcoal/5 rounded-full overflow-hidden">
@@ -267,23 +267,23 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
           </div>
         </BentoCard>
 
-        {/* Card 2: Identity Garden */}
+        {/* Card 2: About You */}
         <BentoCard type="amber" className="space-y-4 border-l-4 border-l-[#D4AF37] text-left flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-start">
               <div className="space-y-0.5">
-                <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/50 uppercase">Identity Garden</span>
+                <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/50 uppercase">Proof I'm Growing</span>
                 <h4 className="text-4xl font-serif text-[#D4AF37] font-semibold">{scoreDetails.identityScore}</h4>
               </div>
-              <span className="text-[9px] bg-white/40 text-charcoal/70 px-2 py-0.5 rounded-full border border-amber/15 uppercase font-medium">INDEX</span>
+              <span className="text-[9px] bg-white/40 text-charcoal/70 px-2 py-0.5 rounded-full border border-amber/15 uppercase font-medium">WINS</span>
             </div>
             
             <div className="space-y-1 mt-3">
               <p className="text-xs font-serif italic text-charcoal/80 leading-relaxed">
-                "You collected {scoreDetails.proofCount} proofs of becoming disciplined."
+                "You recorded {scoreDetails.proofCount} small wins."
               </p>
               <p className="text-[10px] text-charcoal/40 font-light">
-                Compound score index: proofs + efficiency + {scoreDetails.currentStreak}-day active streak.
+                Based on your daily wins, focus, and a {scoreDetails.currentStreak}-day active streak.
               </p>
             </div>
           </div>
@@ -293,7 +293,7 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
               type="text"
               value={quickProof}
               onChange={(e) => setQuickProof(e.target.value)}
-              placeholder="Log instant proof evidence..."
+              placeholder="Record a small win or progress..."
               className="w-full bg-white/50 text-[11px] rounded-lg px-3 py-2 outline-none border border-amber/25 text-charcoal placeholder-charcoal/30 focus:border-amber focus:bg-white"
             />
             <button
@@ -305,13 +305,13 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
           </div>
         </BentoCard>
 
-        {/* Card 3: Growth Signals */}
+        {/* Card 3: Today's Growth */}
         <BentoCard type="sage" className="flex flex-col justify-between text-left h-48">
           <div>
-            <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/50 uppercase">Growth Signals</span>
+            <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/50 uppercase">Today's Progress</span>
             <div className="flex items-baseline gap-2 mt-2">
               <span className="text-3xl font-serif text-charcoal font-semibold">{efficiencyScore}%</span>
-              <span className="text-xs text-charcoal/50 font-light">Daily Alignment Efficiency</span>
+              <span className="text-xs text-charcoal/50 font-light">Today's Progress</span>
             </div>
           </div>
 
@@ -319,11 +319,11 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
             <div className="flex justify-between text-[11px] text-charcoal/70">
               <span className="flex items-center gap-1.5 font-light">
                 <span className="h-2 w-2 rounded-full bg-[#8AAB84]"></span>
-                {meaningfulCount} meaningful actions
+                {meaningfulCount} positive choices
               </span>
               <span className="flex items-center gap-1.5 font-light">
                 <span className="h-2 w-2 rounded-full bg-red-400 animate-pulse"></span>
-                {avoidanceCount} avoidances
+                {avoidanceCount} distractions noted
               </span>
             </div>
             <div className="h-2 w-full bg-charcoal/5 rounded-full overflow-hidden flex">
@@ -340,19 +340,19 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
           className="flex flex-col justify-between text-left h-48 border-l-4 border-l-[#8AAB84]"
         >
           <div>
-            <span className="text-[10px] font-bold tracking-[0.2em] text-[#8AAB84] uppercase">Reflect Archive</span>
+            <span className="text-[10px] font-bold tracking-[0.2em] text-[#8AAB84] uppercase">Weekly Reflections</span>
             <h4 className="text-lg font-serif text-charcoal font-semibold mt-2.5">
-              Weekly Soul Report
+              Weekly Reflection Letter
             </h4>
             <p className="text-xs text-charcoal/50 font-light mt-1 leading-relaxed">
               {soulReportReady 
                 ? 'Your comprehensive, letters-style reflection of your past 7 days is ready.' 
-                : `Accumulating behavioral intelligence. ${7 - entries.length} entries remaining until your next private letter.`}
+                : `Capturing your daily rhythm. ${7 - entries.length} more entries until your next weekly reflection letter.`}
             </p>
           </div>
 
           <div className="flex items-center justify-between text-[11px] text-[#8AAB84] tracking-widest font-bold uppercase pt-2 border-t border-charcoal/5">
-            <span>Open Reflection Sanctuary</span>
+            <span>Open Weekly Reflections</span>
             <svg className="h-4 w-4 transform transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
             </svg>

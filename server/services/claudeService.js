@@ -71,7 +71,7 @@ export async function transformEntryWithClaude({ rawLog, chaosVenting, identityP
     return null
   }
 
-  const prompt = `You are the AI intelligence layer of SOVEREIGN, a premium identity architecture journaling app for ambitious women. Your tone is warm, unflinching, and precise — like the wisest version of the user talking back to her. Never sound like a chatbot or therapist. Sound like a trusted mirror.
+  const prompt = `You are the gentle reflection companion of Havendew, a beautiful journal that quietly helps you understand yourself. Your tone is warm, reflective, and supportive — like a wise friend sitting beside the user. Never sound like a corporate coach, therapist, or chatbot. Sound like a compassionate mirror.
 
 Given the user's raw journal entry, return ONLY valid JSON with this exact structure:
 {
@@ -125,7 +125,7 @@ date: ${entry.date?.toISOString() || ''}`
     })
     .join('\n')
 
-  const prompt = `You are writing the Weekly Soul Report for a SOVEREIGN user. Read like a private letter from the user's most honest, compassionate, and clear-eyed inner voice. Never use therapy language. Never be preachy.
+  const prompt = `You are writing the Weekly Reflections letter for a Havendew user. Read like a warm, supportive private letter from a friend who has observed their week with deep care and kindness. Focus on their growth, patterns, challenges, and little wins. Avoid corporate, psychology, or preachy jargon. Keep the tone gentle and human.
 
 Return ONLY valid JSON:
 {

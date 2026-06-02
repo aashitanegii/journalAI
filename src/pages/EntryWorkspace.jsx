@@ -507,7 +507,7 @@ const REFLECTION_FALLBACK = {
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
           </svg>
-          <span>Citadel</span>
+          <span>Today</span>
         </button>
 
         <h2 className="text-base md:text-lg font-serif font-light text-charcoal tracking-wide">
@@ -679,7 +679,7 @@ const REFLECTION_FALLBACK = {
             value={rawLog}
             onChange={(e) => setRawLog(e.target.value)}
             rows={10}
-            placeholder="Let your thoughts flow freely. This space is private and unflinching..."
+            placeholder="What's on your mind today? Let your thoughts flow freely..."
             className="w-full bg-[#F7F4EA]/40 border-0 rounded-2xl p-4 text-sm text-charcoal placeholder-charcoal/30 outline-none focus:ring-1 focus:ring-amber/30 transition-all resize-none shadow-xs min-h-[220px]"
           />
 
@@ -830,7 +830,7 @@ const REFLECTION_FALLBACK = {
                 onClick={handleAddSnapshot}
                 className="bg-charcoal text-[#FAF9F6] text-xs px-4 py-2 rounded-xl hover:bg-charcoal/90 transition-colors uppercase font-bold tracking-wider shrink-0"
               >
-                Add Win
+                Add
               </button>
             </div>
           </div>
@@ -879,7 +879,7 @@ const REFLECTION_FALLBACK = {
             value={whatILearned}
             onChange={(e) => setWhatILearned(e.target.value)}
             rows={3}
-            placeholder="A truth about yourself, a strategic adjustment, friction to avoid..."
+            placeholder="What did you learn today? A new insight, a simple lesson, or something you want to remember..."
             className="w-full bg-[#f5e6d2]/40 border-0 rounded-2xl p-4 text-sm text-charcoal placeholder-charcoal/30 outline-none focus:ring-1 focus:ring-amber/30 transition-all resize-none shadow-xs font-serif italic"
           />
         </section>
@@ -899,7 +899,7 @@ const REFLECTION_FALLBACK = {
               type="text"
               value={affirmationInput}
               onChange={(e) => setAffirmationInput(e.target.value)}
-              placeholder="Strengthen your alignment script..."
+              placeholder="Write an affirmation or gentle reminder..."
               className="w-full bg-white/40 border border-charcoal/10 rounded-xl px-4 py-2.5 text-xs outline-none text-charcoal placeholder-charcoal/30 focus:border-amber focus:bg-white transition-all"
             />
             <button
@@ -951,7 +951,7 @@ const REFLECTION_FALLBACK = {
             className="flex items-center gap-1 text-[11px] font-bold tracking-widest text-charcoal/40 hover:text-charcoal uppercase select-none font-sans"
           >
             <span>{showExtraPrompts ? '﹀' : '＞'}</span>
-            <span>More Prompts (Shadow, Patterns, Checks)</span>
+            <span>More Reflections (Shadow Work, Habits, Goals)</span>
           </button>
 
           {showExtraPrompts && (
@@ -960,12 +960,12 @@ const REFLECTION_FALLBACK = {
               {/* 🌑 Shadow Work */}
               <div className="space-y-2">
                 <span className="text-[10px] font-bold tracking-[0.15em] text-[#C4A882] uppercase flex items-center gap-1">
-                  <span>🌑</span> Shadow Work: Dominant emotion secretly running operations today
+                  <span>🌑</span> Shadow Work: Acknowledging what was difficult today
                 </span>
                 
                 <div className="bg-[#2C2C29]/5 border border-charcoal/5 rounded-2xl p-4 space-y-3">
                   <div className="flex gap-2 items-center">
-                    <span className="text-xs text-charcoal/50 font-light">Dominant shadow emotion:</span>
+                    <span className="text-xs text-charcoal/50 font-light">Primary feeling:</span>
                     <select
                       value={shadowEmotion}
                       onChange={(e) => setShadowEmotion(e.target.value)}
@@ -981,7 +981,7 @@ const REFLECTION_FALLBACK = {
                     value={shadowReflection}
                     onChange={(e) => setShadowReflection(e.target.value)}
                     rows={2}
-                    placeholder="Reflect on shadow anxiety triggers..."
+                    placeholder="What was difficult, and how did it make you feel?"
                     className="w-full bg-white/40 border-0 rounded-xl p-3.5 text-xs text-charcoal placeholder-charcoal/30 outline-none resize-none font-serif italic shadow-xs"
                   />
                 </div>
@@ -990,13 +990,13 @@ const REFLECTION_FALLBACK = {
               {/* 🧩 Pattern Intelligence */}
               <div className="space-y-2">
                 <span className="text-[10px] font-bold tracking-[0.15em] text-[#8AAB84] uppercase flex items-center gap-1">
-                  <span>🧩</span> Pattern Intelligence
+                  <span>🧩</span> Daily Habits & Rhythm
                 </span>
                 <textarea
                   value={patternReflection}
                   onChange={(e) => setPatternReflection(e.target.value)}
                   rows={2}
-                  placeholder="What recurrent habit, stress loops, or blockers did you trace today?"
+                  placeholder="What habits, patterns, or distractions did you notice today?"
                   className="w-full bg-[#8AAB84]/5 border-0 rounded-2xl p-4 text-xs text-charcoal placeholder-charcoal/30 outline-none resize-none shadow-xs"
                 />
               </div>
@@ -1004,7 +1004,7 @@ const REFLECTION_FALLBACK = {
               {/* 👑 Identity Analysis checklist */}
               <div className="space-y-2">
                 <span className="text-[10px] font-bold tracking-[0.15em] text-[#D4AF37] uppercase flex items-center gap-1">
-                  <span>👑</span> Identity proofs: "I am becoming her" checks
+                  <span>🌸</span> Proof I'm Growing: Small wins
                 </span>
 
                 <div className="bg-amber-50/15 border border-amber/10 rounded-2xl p-4 space-y-3">
@@ -1013,7 +1013,7 @@ const REFLECTION_FALLBACK = {
                       type="text"
                       value={proofInput}
                       onChange={(e) => setProofInput(e.target.value)}
-                      placeholder="Add a character proof..."
+                      placeholder="Record a little win or progress..."
                       className="w-full bg-white/40 border border-charcoal/10 rounded-lg px-3 py-1.5 text-xs outline-none text-charcoal placeholder-charcoal/30 focus:border-amber focus:bg-white transition-all"
                     />
                     <button
@@ -1045,13 +1045,13 @@ const REFLECTION_FALLBACK = {
               {/* 💭 Emotional Analysis */}
               <div className="space-y-2">
                 <span className="text-[10px] font-bold tracking-[0.15em] text-[#80A1D4] uppercase flex items-center gap-1">
-                  <span>💭</span> Emotional Analysis: Feeling beneath surface
+                  <span>💭</span> Under the Surface: What was unsaid
                 </span>
                 <textarea
                   value={emotionalReflection}
                   onChange={(e) => setEmotionalReflection(e.target.value)}
                   rows={2}
-                  placeholder="What truth was hidden in raw emotion loops?"
+                  placeholder="Is there anything else you want to get off your chest?"
                   className="w-full bg-white/50 border-0 rounded-2xl p-4 text-xs text-charcoal placeholder-charcoal/30 outline-none resize-none shadow-xs font-serif italic"
                 />
               </div>
@@ -1218,7 +1218,7 @@ const REFLECTION_FALLBACK = {
                       {/* Identity Analysis */}
                       {aiReflection.identityNote && (
                         <div className="space-y-1 border-l-2 border-[#D4AF37] pl-3 py-1">
-                          <span className="text-[9px] font-bold tracking-[0.25em] text-[#D4AF37] uppercase select-none">Identity Calibration</span>
+                          <span className="text-[9px] font-bold tracking-[0.25em] text-[#D4AF37] uppercase select-none">Growth Note</span>
                           <p className="text-xs text-charcoal/70 leading-relaxed italic">
                             {aiReflection.identityNote}
                           </p>

@@ -18,7 +18,7 @@ function AppContent() {
     return (
       <div className="min-h-screen flex flex-col justify-center items-center space-y-4">
         <div className="animate-spin h-10 w-10 border-4 border-amber border-t-transparent rounded-full"></div>
-        <p className="text-sm font-serif italic text-charcoal/60">Opening Citadel Gatehouse...</p>
+        <p className="text-sm font-serif italic text-charcoal/60">Opening your journal...</p>
       </div>
     )
   }
@@ -74,7 +74,7 @@ function AppContent() {
           <div className="space-y-1">
             <p className="text-[9px] font-bold tracking-[0.3em] text-amber uppercase">Havendew</p>
             <div className="flex items-center gap-1.5">
-              <h2 className="text-xl font-serif text-charcoal tracking-wide">SOVEREIGN</h2>
+              <h2 className="text-xl font-serif text-charcoal tracking-wide">HAVENDEW 🌸</h2>
               <svg className="w-4 h-4 text-[#75C9C8] animate-pulse shrink-0" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 3 C12 8.5 15.5 12 21 12 C15.5 12 12 15.5 12 21 C12 15.5 8.5 12 3 12 C8.5 12 12 8.5 12 3 Z" />
               </svg>
@@ -112,7 +112,7 @@ function AppContent() {
 
         {/* User Card */}
         <div className="border-t border-charcoal/5 pt-4">
-          <p className="text-[10px] font-bold tracking-wider text-charcoal/30 uppercase">Vault Session</p>
+          <p className="text-[10px] font-bold tracking-wider text-charcoal/30 uppercase">Active Session</p>
           <p className="text-xs text-charcoal font-medium mt-1 truncate">{user.name}</p>
           <p className="text-[10px] text-charcoal/50 mt-0.5 truncate">{user.email}</p>
         </div>

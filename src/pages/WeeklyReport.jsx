@@ -62,10 +62,10 @@ export default function WeeklyReport() {
           <p className={`font-handwritten text-xl leading-none ${
             isDarkTab ? 'text-[#C5A059]' : 'text-amber'
           }`}>
-            Sovereign Reflections
+            Weekly Reflections
           </p>
           <div className="flex items-center gap-2 pt-1">
-            <h1 className={`text-[28px] md:text-[32px] font-serif font-light ${isDarkTab ? 'text-[#F7F4EA]' : 'text-[#362E2E]'}`}>Weekly Soul Report</h1>
+            <h1 className={`text-[28px] md:text-[32px] font-serif font-light ${isDarkTab ? 'text-[#F7F4EA]' : 'text-[#362E2E]'}`}>Weekly Reflections</h1>
             <svg className="w-5 h-5 text-[#C5A059] animate-pulse shrink-0" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 3 C12 8.5 15.5 12 21 12 C15.5 12 12 15.5 12 21 C12 15.5 8.5 12 3 12 C8.5 12 12 8.5 12 3 Z" />
             </svg>
@@ -105,7 +105,7 @@ export default function WeeklyReport() {
         <div className="space-y-10 animate-fadeIn">
           <div className="space-y-2 text-left">
             <p className="text-[11px] md:text-[12px] font-bold tracking-[0.2em] text-[#C5A059] uppercase select-none">
-              WEEKLY SOUL REPORT · {dateRange()}
+              WEEKLY REFLECTIONS · {dateRange()}
             </p>
             <h2 className={`text-[28px] md:text-[32px] font-serif font-light leading-tight max-w-2xl text-left ${isDarkTab ? 'text-[#F7F4EA]' : 'text-[#362E2E]'}`}>
               You shifted something this week, even if you didn't notice.
@@ -115,7 +115,7 @@ export default function WeeklyReport() {
           {loading ? (
             <div className="py-20 flex flex-col items-center justify-center text-center space-y-6 select-none">
               <div className="animate-spin h-10 w-10 border-4 border-[#C5A059] border-t-transparent rounded-full animate-bounce"></div>
-              <p className={`text-sm font-serif italic ${isDarkTab ? 'text-[#F7F4EA]/60' : 'text-[#362E2E]/60'}`}>Compiling emotional trajectory...</p>
+              <p className={`text-sm font-serif italic ${isDarkTab ? 'text-[#F7F4EA]/60' : 'text-[#362E2E]/60'}`}>Drawing weekly reflections...</p>
             </div>
           ) : report ? (
             <div className="space-y-8 animate-fadeIn text-left">
@@ -180,11 +180,11 @@ export default function WeeklyReport() {
                   onClick={handleGenerate}
                   className="w-full bg-[#362E2E] text-[#FFFBF5] text-xs font-serif font-bold tracking-[0.1em] py-4 rounded-xl hover:bg-[#362E2E]/90 transition-colors uppercase shadow-md select-none"
                 >
-                  Compile Weekly Soul Report Now ({entries.length} logged)
+                  Compile Weekly Reflection Now ({entries.length} logged)
                 </button>
               ) : (
                 <div className="text-[10px] text-[#C5A059] font-bold uppercase tracking-widest py-2 select-none">
-                  Awaiting first narrative entry log
+                  Awaiting first journal entry
                 </div>
               )}
             </div>
