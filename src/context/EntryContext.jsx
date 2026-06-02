@@ -103,7 +103,7 @@ export function EntryProvider({ children }) {
     if (!user) return null
     setLoading(true)
     try {
-      const res = await authFetch('/api/sovereign/weekly-report', {
+      const res = await authFetch('/api/havendew/weekly-report', {
         method: 'POST',
         body: JSON.stringify({
           userId: user.id,

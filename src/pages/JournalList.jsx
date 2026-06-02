@@ -145,7 +145,7 @@ export default function JournalList({ onWriteFirstEntry }) {
           </svg>
         </div>
         <div className="space-y-2.5">
-          <h2 className="text-2xl font-serif text-charcoal leading-tight">Your first chapter is waiting.</h2>
+          <h2 className="text-2xl font-serif text-charcoal leading-tight">Your story starts today.</h2>
           <p className="text-xs text-charcoal/50 leading-relaxed max-w-xs font-light">
             Every sovereign story starts somewhere. Initialize your first daily log.
           </p>
@@ -294,10 +294,10 @@ export default function JournalList({ onWriteFirstEntry }) {
                               </span>
                             )}
                             {hasShadowWork && (
-                              <span 
-                                className="h-1.5 w-1.5 rounded-full bg-amber shadow-xs animate-pulse"
-                                title="Shadow work complete"
-                              />
+                              <span className="text-[11px] filter drop-shadow-xs" title="Shadow Work complete">🌿</span>
+                            )}
+                            {entry.innerCompass?.intuitiveReflection && (
+                              <span className="text-[11px] filter drop-shadow-xs" title="Manifestation complete">✨</span>
                             )}
                           </div>
                           <div>

@@ -96,11 +96,35 @@ export default function CharacterArc() {
     loadTimelineData()
   }, [])
 
+  const getEraEmoji = (dominantMood) => {
+    const emojis = {
+      'Triumphant': '✨',
+      'Focused': '⚡',
+      'Calm': '🌸',
+      'Tired but disciplined': '🌿',
+      'Overwhelmed': '🌙',
+      'Disconnected': '🦋'
+    }
+    return emojis[dominantMood] || '👑'
+  }
+
+  const getEraSentence = (dominantMood) => {
+    const sentences = {
+      'Calm': 'This season is teaching you to build from a baseline of restoration and emotional composure.',
+      'Focused': 'A highly technical period characterized by extreme output, clean logic, and minimal screen distractions.',
+      'Overwhelmed': 'A resilient calibration era, where external critique and stress friction are transformed into strategic growth signals.',
+      'Triumphant': 'A high-velocity breakthrough cycle, anchoring major systemic victories into your permanent identity.',
+      'Disconnected': 'An integration rest cycle, learning to execute baseline administrative operations even during low-motivation curves.',
+      'Tired but disciplined': 'An era of mechanical persistence, showing up to execute core architectures despite elevated biological fatigue.'
+    }
+    return sentences[dominantMood] || 'A dynamic calibration season of self-discovery, building premium digital tools and sovereign character.'
+  }
+
   // Placeholders when no entries exist yet
   const placeholders = [
     { label: 'Era of Finding Your Ground', dates: 'MAY 11 - MAY 17, 2026', proofs: ['Established daily registry', 'Noted initial shadow loops'], mood: 'Calm' },
     { label: 'Era of Builder Expansion', dates: 'MAY 18 - MAY 24, 2026', proofs: ['Designed database fallbacks', 'Logged 6 hours straight code'], mood: 'Focused' },
-    { label: 'Era of Discipline Rising', dates: 'MAY 25 - MAY 31, 2026', proofs: ['Resolved WebSocket bloc', 'Met client feedback composed'], mood: 'Triumphant' }
+    { label: 'Era of Discipline Rising', dates: 'MAY 25 - MAY 31, 2026', proofs: ['Resolved WebSocket blockers', 'Met client feedback composed'], mood: 'Triumphant' }
   ]
 
   if (loading) {
@@ -130,27 +154,38 @@ export default function CharacterArc() {
       {groupedWeeks.length === 0 ? (
         <div className="space-y-10">
           {/* Muted placeholders */}
-          <div className="space-y-8 relative pl-6 border-l border-amber/15 pt-2 opacity-50 select-none">
+          <div className="space-y-8 relative pl-8 border-l-2 border-dashed border-amber/20 pt-2 opacity-50 select-none">
             {placeholders.map((p, idx) => (
-              <div key={idx} className="relative space-y-2">
+              <div key={idx} className="relative group transition-all duration-300">
                 {/* Timeline Amber Dot */}
-                <div className="absolute -left-[30px] top-1.5 h-3.5 w-3.5 rounded-full bg-amber border-4 border-[#F7F4EA] shadow-xs"></div>
+                <div className="absolute -left-[41px] top-5 h-4 w-4 rounded-full bg-amber border-4 border-[#F7F4EA] shadow-xs"></div>
                 
-                <div className="space-y-0.5">
-                  <h4 className="text-base font-serif font-medium text-charcoal leading-tight">{p.label}</h4>
-                  <span className="text-[9px] font-bold tracking-wider text-charcoal/40 uppercase block">{p.dates}</span>
-                </div>
-
-                {/* Proofs & Moods */}
-                <div className="flex flex-wrap items-center gap-2 pt-1.5">
-                  <span className="text-[9px] bg-charcoal text-[#FAF9F6] px-2.5 py-0.5 rounded-full font-medium">
-                    {p.mood}
-                  </span>
-                  {p.proofs.map((proof, pIdx) => (
-                    <span key={pIdx} className="text-[9px] bg-amber/10 text-charcoal/70 border border-amber/20 px-2 py-0.5 rounded-md font-light">
-                      {proof}
+                {/* Card Container with border-l-3 #A7D7B5 */}
+                <div className="bg-white/50 border border-charcoal/5 border-l-[3px] border-l-[#A7D7B5] rounded-2xl p-5 shadow-xs space-y-2.5">
+                  <div className="space-y-1">
+                    <h4 className="text-[18px] font-serif font-medium text-charcoal leading-tight pr-6">
+                      👑 {p.label}
+                    </h4>
+                    <span className="text-[10px] font-bold tracking-wider text-amber/80 uppercase block">
+                      {p.dates}
                     </span>
-                  ))}
+                  </div>
+
+                  <p className="text-xs text-[#362E2E]/60 italic leading-relaxed">
+                    {getEraSentence(p.mood)}
+                  </p>
+
+                  {/* Proofs & Moods */}
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-charcoal/5">
+                    <span className="text-[9px] bg-charcoal text-[#FAF9F6] px-2.5 py-0.5 rounded-full font-medium">
+                      {p.mood}
+                    </span>
+                    {p.proofs.map((proof, pIdx) => (
+                      <span key={pIdx} className="text-[9px] bg-amber/10 text-charcoal/70 border border-amber/20 px-2 py-0.5 rounded-md font-light">
+                        ⚡ {proof}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             ))}
@@ -164,7 +199,7 @@ export default function CharacterArc() {
           </div>
         </div>
       ) : (
-        <div className="space-y-8 relative pl-6 border-l-2 border-amber/20 pt-2">
+        <div className="space-y-8 relative pl-8 border-l-2 border-dashed border-amber/30 pt-2">
           {groupedWeeks.map((week, idx) => {
             const eraName = eraNames[week.key] || getClientFallbackEra(week.items, idx)
             
@@ -197,33 +232,40 @@ export default function CharacterArc() {
             })
 
             return (
-              <div key={week.key} className="relative space-y-2 group transition-all duration-300">
+              <div key={week.key} className="relative group transition-all duration-300">
                 {/* Timeline Pulsing Amber Dot */}
-                <div className="absolute -left-[32.5px] top-1.5 h-4.5 w-4.5 rounded-full bg-amber border-4 border-[#F7F4EA] shadow-xs group-hover:scale-110 transition-transform"></div>
+                <div className="absolute -left-[41px] top-5 h-4.5 w-4.5 rounded-full bg-amber border-4 border-[#F7F4EA] shadow-sm group-hover:scale-110 transition-all z-10"></div>
                 
-                <div className="space-y-0.5 text-left">
-                  <h4 className="text-base font-serif font-semibold text-charcoal leading-tight group-hover:text-amber transition-colors">
-                    {eraName}
-                  </h4>
-                  <span className="text-[9px] font-bold tracking-wider text-charcoal/40 uppercase block">
-                    {week.label}
-                  </span>
-                </div>
+                {/* Card Container with border-l-3 #A7D7B5 */}
+                <div className="bg-white/70 backdrop-blur-md border border-charcoal/5 border-l-[3px] border-l-[#A7D7B5] rounded-2xl p-5 shadow-xs space-y-2.5 transition-transform hover:scale-[1.005]">
+                  <div className="space-y-1 text-left">
+                    <h4 className="text-[18px] font-serif font-semibold text-charcoal leading-tight pr-6">
+                      {getEraEmoji(dominantMood)} {eraName}
+                    </h4>
+                    <span className="text-[10px] font-bold tracking-wider text-amber/80 uppercase block">
+                      {week.label}
+                    </span>
+                  </div>
 
-                {/* Content details */}
-                <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="text-[9px] bg-charcoal text-[#FAF9F6] px-2.5 py-0.5 rounded-full font-medium">
-                    {dominantMood}
-                  </span>
-                  {weekProofs.length > 0 ? (
-                    weekProofs.map((proof, pIdx) => (
-                      <span key={pIdx} className="text-[9px] bg-amber/10 text-charcoal/70 border border-amber/15 px-2 py-0.5 rounded-md font-light truncate max-w-[150px]" title={proof}>
-                        {proof}
-                      </span>
-                    ))
-                  ) : (
-                    <span className="text-[9px] text-charcoal/30 italic">No proofs logged this week</span>
-                  )}
+                  <p className="text-xs text-[#362E2E]/60 italic leading-relaxed">
+                    {getEraSentence(dominantMood)}
+                  </p>
+
+                  {/* Content details */}
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-[#362E2E]/10">
+                    <span className="text-[9px] bg-charcoal text-[#FAF9F6] px-2.5 py-0.5 rounded-full font-medium">
+                      {dominantMood}
+                    </span>
+                    {weekProofs.length > 0 ? (
+                      weekProofs.map((proof, pIdx) => (
+                        <span key={pIdx} className="text-[9px] bg-amber/10 text-charcoal/70 border border-amber/15 px-2 py-0.5 rounded-md font-light truncate max-w-[150px]" title={proof}>
+                          ⚡ {proof}
+                        </span>
+                      ))
+                    ) : (
+                      <span className="text-[9px] text-charcoal/30 italic">No proofs logged this week</span>
+                    )}
+                  </div>
                 </div>
               </div>
             )

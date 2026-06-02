@@ -234,4 +234,30 @@ router.post('/era-name', auth, async (req, res) => {
   }
 })
 
+router.patch('/user/profile', auth, async (req, res) => {
+  try {
+    const userId = req.user._id || req.user.id
+    const { displayName, goals, currentFocus, biggestChallenge, desiredIdentity, operatingMode } = req.body
+
+    const updated = await dbService.updateUserProfile(userId, {
+      displayName,
+      goals: Array.isArray(goals) ? goals : undefined,
+      currentFocus,
+      biggestChallenge,
+      desiredIdentity,
+      operatingMode
+    })
+
+    if (!updated) {
+      return res.status(404).json({ error: 'User not found' })
+    }
+
+    res.json({ user: updated })
+  } catch (error) {
+    console.error('PATCH profile update failed:', error)
+    res.status(500).json({ error: 'Failed to update user profile' })
+  }
+})
+
 export default router
+

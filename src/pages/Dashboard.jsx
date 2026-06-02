@@ -113,12 +113,22 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
     ? `This season is teaching you that consistency matters more than intensity. Active focus: ${user?.currentFocus || 'Systematic building'}.` 
     : 'Every sovereign story starts somewhere. Initialize your first log.'
 
+  const getGreeting = () => {
+    const hours = new Date().getHours()
+    if (hours < 12) return 'Good Morning'
+    if (hours < 17) return 'Good Afternoon'
+    return 'Good Evening'
+  }
+
   return (
     <div className="min-h-screen bg-transparent text-charcoal px-6 pb-24 pt-6 md:px-8 max-w-4xl mx-auto space-y-6 animate-fadeIn font-sans">
       
       {/* Top Banner */}
       <div className="space-y-1 text-left">
         <p className="font-handwritten text-2xl text-amber leading-none">{formattedDate}</p>
+        <h2 className="text-xl font-serif text-charcoal tracking-wide mt-1">
+          {getGreeting()}, {user?.displayName || user?.name || 'Sovereign'}
+        </h2>
         <p className="text-xs text-[#362E2E]/45 tracking-wider uppercase font-semibold select-none pt-0.5">
           What evidence did you create today?
         </p>

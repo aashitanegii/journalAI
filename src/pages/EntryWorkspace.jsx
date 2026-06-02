@@ -356,6 +356,18 @@ export default function EntryWorkspace({ onBack }) {
   }
 
   // Complete Save Narrative and trigger smooth scroll to reflection
+const REFLECTION_FALLBACK = {
+  theme: "A Day of Quiet Sovereign Building",
+  guidance: "Today held something worth writing down. That alone is evidence of someone paying attention to their own life. You are constructing a life of intent, brick by brick, even when the progress is quiet.",
+  growthPattern: "Sovereign persistence through administrative and cognitive iterations.",
+  tomorrowsInvitation: "What quiet victory from today will you carry into tomorrow?",
+  gentleAffirmation: "You showed up for your vision today. That alone is enough.",
+  futureSelfLetter: "You're going to be grateful you kept building even when the vision felt larger than your immediate skills. The version of you reading this months from now won't remember every small obstacle. She'll remember that you stayed.",
+  shadowPrompt: "What truth did you leave unwritten today to protect your composure?",
+  patternTags: ["persistence", "intentional-rest", "building"],
+  identityNote: "Someone who consistently returns to their center."
+}
+
   const handleCloseTodayChapter = async () => {
     if (!rawLog.trim()) {
       alert("Your chapter is waiting to be written 🌸")
@@ -383,6 +395,13 @@ export default function EntryWorkspace({ onBack }) {
       shadowScan: {
         dominantEmotion: shadowEmotion,
         reflection: shadowReflection
+      },
+      patternIntelligence: patternReflection ? [{ category: 'stress loops', insight: patternReflection }] : [],
+      identityProofVault: proofs,
+      innerCompass: {
+        intuitiveReflection: emotionalReflection || '',
+        symbolicMeaning: entrySeal || '',
+        seasonAnalysis: ''
       }
     }
 
@@ -418,18 +437,34 @@ export default function EntryWorkspace({ onBack }) {
           })
         })
 
-        if (res.ok) {
-          const data = await res.json()
-          setAiReflection(data)
+        let refData = REFLECTION_FALLBACK
 
-          // Persistent AI reflections inside entry document
-          await saveEntry({
-            ...payload,
-            aiReflection: data
-          })
+        if (res.ok) {
+          refData = await res.json()
         }
+
+        setAiReflection(refData)
+
+        // Persistent AI reflections inside entry document
+        await saveEntry({
+          ...payload,
+          aiReflection: refData,
+          narrativeChamber: {
+            ...payload.narrativeChamber,
+            elegantRewrite: refData.guidance || ''
+          }
+        })
       } catch (err) {
         console.error('API Reflection failed:', err)
+        setAiReflection(REFLECTION_FALLBACK)
+        await saveEntry({
+          ...payload,
+          aiReflection: REFLECTION_FALLBACK,
+          narrativeChamber: {
+            ...payload.narrativeChamber,
+            elegantRewrite: REFLECTION_FALLBACK.guidance || ''
+          }
+        })
       }
 
       setShowReflection(true)
@@ -458,7 +493,7 @@ export default function EntryWorkspace({ onBack }) {
         <div className="bg-[#8AAB84]/15 border-b border-[#8AAB84]/20 px-6 py-2 flex items-center justify-between z-30 relative animate-fadeIn font-sans text-xs text-charcoal/80 font-medium">
           <span className="flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-[#8AAB84] animate-pulse"></span>
-            Draft restored from earlier ✓
+            Draft restored ✓
           </span>
           <button onClick={() => setDraftRestored(false)} className="text-[#8AAB84] hover:text-charcoal font-bold text-sm px-2 select-none">
             ×
@@ -552,6 +587,31 @@ export default function EntryWorkspace({ onBack }) {
                 Add
               </button>
             </div>
+
+            {/* Render gratitude chips list */}
+            {gratitudeChips.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 pt-2">
+                {gratitudeChips.map((chip) => {
+                  const preset = GRATITUDE_PRESETS.find(p => p.value === chip)
+                  const label = preset ? preset.text : `🌿 ${chip}`
+                  return (
+                    <span
+                      key={chip}
+                      className="inline-flex items-center gap-1 bg-amber/10 border border-amber/20 text-amber text-xs px-2.5 py-1 rounded-full animate-fadeIn font-medium select-none"
+                    >
+                      <span>{label}</span>
+                      <button
+                        type="button"
+                        onClick={() => setGratitudeChips(gratitudeChips.filter(c => c !== chip))}
+                        className="hover:text-gold font-bold text-[10px] pl-1 cursor-pointer"
+                      >
+                        ×
+                      </button>
+                    </span>
+                  )
+                })}
+              </div>
+            )}
           </div>
 
           {/* Render Keepsake Photo Trigger inside Gratitude section */}

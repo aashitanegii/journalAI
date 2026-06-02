@@ -89,8 +89,8 @@ export function AuthProvider({ children }) {
 
   const updateProfile = async (profileData) => {
     try {
-      const res = await authFetch('/api/auth/profile', {
-        method: 'PUT',
+      const res = await authFetch('/api/havendew/user/profile', {
+        method: 'PATCH',
         body: JSON.stringify(profileData)
       })
       const data = await res.json()

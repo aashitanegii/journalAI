@@ -22,7 +22,7 @@ export default function AuthForm() {
     }
 
     setError('')
-    setLoading(false)
+    setLoading(true)
 
     try {
       if (mode === 'login') {
@@ -33,6 +33,7 @@ export default function AuthForm() {
     } catch (err) {
       console.error(err)
       setError(err.message || 'Authentication failed. Please verify credentials.')
+      setLoading(false)
     }
   }
 
