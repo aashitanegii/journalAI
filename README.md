@@ -1,12 +1,12 @@
 # HAVENDEW - Your Personal Journaling System 🌸✨
 
-> **Sovereign** is a premium, ethereal digital scrapbook sanctuary and AI-powered behavioral reflection journal. Built with a highly coordinated, Kinfolk-style editorial aesthetic, it helps creators, builders, and professionals align their seasons of life, log daily character proof evidence, and compile deep behavioral trajectory intelligence.
+> **Havendew** is a premium, ethereal digital scrapbook sanctuary and AI-powered behavioral reflection journal. Built with a highly coordinated, Kinfolk-style editorial aesthetic, it helps creators, builders, and professionals align their seasons of life, log daily character proof evidence, and compile deep behavioral trajectory intelligence.
 
 ---
 
 ## 🎨 Premium Visual Aesthetics & Coordinate System
 
-Sovereign is styled strictly around a **Dreamy Alabaster Parchment & Morning-Mist** coordinate system to replicate the tactile, calming experience of wellness scrapbooking:
+Havendew is styled strictly around a **Dreamy Alabaster Parchment & Morning-Mist** coordinate system to replicate the tactile, calming experience of wellness scrapbooking:
 *   **Morning-Mist Watercolor Background**: An ethereal, calming radial wash transitioning smoothly through soft cream (`#FAF6EE`), blush pink (`#F5EAE6`), lilac lavender (`#EFE8FA`), and soft herbal sage mist (`#E6EFEB`).
 *   **Handmade Parchment Overlays**: Translucent ivory parchment card overlays (`bg-white/80 border-white/60 backdrop-blur-xl`) with warm periwinkle HSL soft shadows.
 *   **Cozy Scrapbook Ornaments**: Dashed multiply-blend paper tape headers, hand-drawn divider sheets, and gold starburst sparkle icons next to editorial headings.
@@ -122,7 +122,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) to enter your Sovereign reflections sanctuary.
+Open [http://localhost:5173](http://localhost:5173) to enter your Havendew reflections sanctuary.
 
 ### Seed Login Credentials
 Use the credentials seeded inside `seed.js` to explore full data streams immediately:
