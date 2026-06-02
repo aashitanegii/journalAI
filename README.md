@@ -1,4 +1,4 @@
-# SOVEREIGN (Havendew) 🌸✨
+# HAVENDEW - Your Personal Journaling System 🌸✨
 
 > **Sovereign** is a premium, ethereal digital scrapbook sanctuary and AI-powered behavioral reflection journal. Built with a highly coordinated, Kinfolk-style editorial aesthetic, it helps creators, builders, and professionals align their seasons of life, log daily character proof evidence, and compile deep behavioral trajectory intelligence.
 
