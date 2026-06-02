@@ -205,6 +205,17 @@ router.post('/weekly-report', auth, async (req, res) => {
   }
 })
 
+router.get('/weekly-report/latest', auth, async (req, res) => {
+  try {
+    const userId = req.user._id || req.user.id
+    const report = await dbService.findLatestWeeklyReport(userId)
+    res.json(report || null)
+  } catch (error) {
+    console.error('Failed to get latest weekly report:', error)
+    res.status(500).json({ error: 'Failed to fetch weekly report' })
+  }
+})
+
 router.post('/era-name', auth, async (req, res) => {
   try {
     const { entries = [] } = req.body

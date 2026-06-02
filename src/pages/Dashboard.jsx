@@ -15,6 +15,7 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
   const [quickProof, setQuickProof] = useState('')
   const [proofs, setProofs] = useState([])
   const [scoreDetails, setScoreDetails] = useState({ identityScore: 0, proofCount: 0, currentStreak: 0 })
+  const [weeklyTheme, setWeeklyTheme] = useState('')
 
   // Fetch identity score on mount or entries update
   useEffect(() => {
@@ -35,6 +36,28 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
     }
     fetchScore()
   }, [todayEntry, entries])
+
+  // Fetch latest weekly report theme
+  useEffect(() => {
+    const fetchLatestReport = async () => {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+      const storedToken = localStorage.getItem('sovereign_token')
+      try {
+        const res = await fetch(`${API_URL}/api/reflect/weekly-report/latest`, {
+          headers: { 'Authorization': `Bearer ${storedToken}` }
+        })
+        if (res.ok) {
+          const data = await res.json()
+          if (data && data.weeklyTheme) {
+            setWeeklyTheme(data.weeklyTheme)
+          }
+        }
+      } catch (err) {
+        console.error('Failed to fetch latest weekly report:', err)
+      }
+    }
+    fetchLatestReport()
+  }, [entries])
 
   // Load from todayEntry when available
   useEffect(() => {
@@ -107,11 +130,14 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
     day: 'numeric'
   }).toUpperCase()
 
-  const hasEntries = entries && entries.length > 0
-  const eraTitle = hasEntries ? (user?.desiredIdentity || 'Era of Sovereign Building') : 'Era: Day One'
-  const eraDescription = hasEntries 
-    ? `This season is teaching you that consistency matters more than intensity. Active focus: ${user?.currentFocus || 'Systematic building'}.` 
-    : 'Every sovereign story starts somewhere. Initialize your first log.'
+  const latestReflection = todayEntry?.aiReflection || previousEntry?.aiReflection || entries[0]?.aiReflection
+  const hasData = entries && entries.length > 0
+  const finalEraTitle = hasData ? (weeklyTheme || user?.desiredIdentity || user?.currentFocus || 'Builder Era') : 'Day One'
+  const finalSentence = hasData 
+    ? (latestReflection?.gentleAffirmation || latestReflection?.tomorrowsInvitation || latestReflection?.guidance || "You're learning that progress comes from execution, not preparation.") 
+    : 'Every sovereign story starts somewhere.'
+  const finalStreak = hasData ? (scoreDetails.currentStreak || 1) : 1
+  const finalDayLine = `Day ${finalStreak} of showing up.`
 
   const getGreeting = () => {
     const hours = new Date().getHours()
@@ -134,20 +160,34 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
         </p>
       </div>
 
-      {/* Current Era Banner */}
-      <div className="bg-[#8AAB84]/15 border border-[#8AAB84]/20 rounded-3xl p-5 flex justify-between items-center relative overflow-hidden transition-all duration-300 hover:shadow-md">
+      {/* Current Era Affirmation Banner Card */}
+      <div 
+        className="border rounded-2xl p-5 text-left relative overflow-hidden transition-all duration-300 hover:shadow-md"
+        style={{
+          backgroundColor: 'rgba(220, 232, 218, 0.6)',
+          borderColor: 'rgba(130, 170, 120, 0.25)'
+        }}
+      >
         <div className="washi-tape-left" />
-        <div className="space-y-1 text-left">
-          <span className="text-[10px] font-bold tracking-[0.25em] text-[#C4A882] uppercase block">CURRENT ERA</span>
-          <h3 className="text-lg font-serif text-charcoal font-semibold leading-tight">{eraTitle}</h3>
-          <p className="text-[11px] font-light italic text-charcoal/65 leading-relaxed">{eraDescription}</p>
-        </div>
-        <div className="flex items-center gap-2 shrink-0 select-none">
-          <span className="text-[9px] font-bold text-[#8AAB84] tracking-widest uppercase hidden sm:inline">LIVE</span>
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]"></span>
+        <div className="space-y-2.5">
+          <span className="text-[10px] font-bold tracking-[0.25em] text-[#C4A882] uppercase block select-none">
+            🌸 CURRENT ERA
           </span>
+          <h3 className="text-[22px] font-serif text-[#362E2E] font-semibold leading-tight">
+            {finalEraTitle}
+          </h3>
+          <p className="text-[13px] text-[#362E2E]/60 italic font-light font-serif leading-relaxed">
+            "{finalSentence}"
+          </p>
+          <div className="pt-2 border-t border-[#362E2E]/5 flex items-center justify-between">
+            <span className="text-[11px] text-[#362E2E]/40 font-medium tracking-wider uppercase font-sans select-none">
+              {finalDayLine}
+            </span>
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#8AAB84] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#8AAB84]"></span>
+            </span>
+          </div>
         </div>
       </div>
 
