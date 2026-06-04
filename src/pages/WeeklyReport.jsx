@@ -122,12 +122,12 @@ export default function WeeklyReport() {
               {/* Insight Sections - Color-Pressed Handmade Paper Sheets */}
               <div className="space-y-6">
                 <div className="bg-[#324A3A] border border-[#324A3A]/40 border-l-4 border-l-[#A7D7B5] rounded-2xl p-5 shadow-xs transition-transform hover:scale-[1.005]">
-                  <span className="text-[11px] md:text-[12px] font-bold tracking-[0.2em] text-[#A7D7B5] uppercase block select-none mb-1">🌿 Something I Noticed</span>
+                  <span className="text-[11px] md:text-[12px] font-bold tracking-[0.2em] text-[#A7D7B5] uppercase block select-none mb-1">🌿 Growth Pattern</span>
                   <p className="text-[14.5px] font-light leading-relaxed text-[#F7F4EA]/90">{report.patternDetected}</p>
                 </div>
 
                 <div className="bg-[#324A3A] border border-[#324A3A]/40 border-l-4 border-l-[#C4A882] rounded-2xl p-5 shadow-xs transition-transform hover:scale-[1.005]">
-                  <span className="text-[11px] md:text-[12px] font-bold tracking-[0.2em] text-[#C4A882] uppercase block select-none mb-1">🍃 Beneath The Surface</span>
+                  <span className="text-[11px] md:text-[12px] font-bold tracking-[0.2em] text-[#C4A882] uppercase block select-none mb-1">🍃 Hidden Root</span>
                   <p className="text-[14.5px] font-light leading-relaxed text-[#F7F4EA]/90">{report.shadowInsight}</p>
                 </div>
 
@@ -164,7 +164,7 @@ export default function WeeklyReport() {
               </div>
 
               <div className="text-center pt-6">
-                <button onClick={handleGenerate} className={`text-xs hover:text-[#F7F4EA] transition-colors underline font-medium select-none ${isDarkTab ? 'text-[#F7F4EA]/60' : 'text-[#362E2E]/45'}`}>
+                <button onClick={handleGenerate} className={`text-[10px] opacity-40 no-underline hover:underline hover:opacity-60 transition-all font-light select-none ${isDarkTab ? 'text-[#F7F4EA]' : 'text-[#362E2E]'}`}>
                   Re-compile weekly report
                 </button>
               </div>

@@ -125,7 +125,19 @@ export default function Settings() {
         <div className="space-y-6 md:col-span-1">
           {/* Polaroid Scrapbook Profile Card */}
           <div className="relative bg-white border border-charcoal/10 shadow-lg p-4 pb-8 rounded-sm transform -rotate-1 flex flex-col justify-between select-none">
-            <div className="washi-tape-right" />
+            <div 
+              style={{
+                width: '60px',
+                height: '8px',
+                background: 'linear-gradient(90deg, rgba(196,168,130,0.6), rgba(212,175,55,0.4))',
+                borderRadius: '2px',
+                position: 'absolute',
+                top: '-4px',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                zIndex: 10
+              }} 
+            />
             
             {/* Silhouette/Scrapbook Avatar block */}
             <div className="bg-[#FAF9F6] border border-charcoal/5 w-full h-44 rounded-xs overflow-hidden flex flex-col items-center justify-center relative">

@@ -245,7 +245,7 @@ export default function JournalList({ onWriteFirstEntry }) {
                       key={entry._id}
                       type="glass"
                       onClick={() => toggleExpand(entry._id)}
-                      className="glass-scrapbook-card p-5 border border-charcoal/5 cursor-pointer relative text-left"
+                      className="glass-scrapbook-card p-5 border border-charcoal/5 cursor-pointer relative text-left bg-white/75 backdrop-blur-md shadow-[inset_0_0_15px_rgba(255,255,255,0.5)]"
                     >
                       {/* Washi tape decorations */}
                       <div className="washi-tape-left" />

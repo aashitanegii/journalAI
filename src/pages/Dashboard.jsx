@@ -261,18 +261,20 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
             <MoodRail selectedMood={mood} onSelect={handleMoodSelect} />
           </div>
 
-          <div className="space-y-1.5 pt-2 border-t border-charcoal/5">
-            <div className="flex justify-between text-[11px] text-charcoal/50 font-light">
-              <span>Current Energy Flow</span>
-              <span>{mood ? '85%' : '0%'}</span>
+          {mood && (
+            <div className="space-y-1.5 pt-2 border-t border-charcoal/5">
+              <div className="flex justify-between text-[11px] text-charcoal/50 font-light italic">
+                <span>Today's energy: {mood}</span>
+                <span>85%</span>
+              </div>
+              <div className="h-1.5 w-full bg-charcoal/5 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-amber transition-all duration-700"
+                  style={{ width: '85%' }}
+                ></div>
+              </div>
             </div>
-            <div className="h-1.5 w-full bg-charcoal/5 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-amber transition-all duration-700"
-                style={{ width: mood ? '85%' : '0%' }}
-              ></div>
-            </div>
-          </div>
+          )}
         </BentoCard>
 
         {/* Card 2: About You */}
@@ -330,13 +332,13 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
                 {meaningfulCount} positive choices
               </span>
               <span className="flex items-center gap-1.5 font-light">
-                <span className="h-2 w-2 rounded-full bg-red-400 animate-pulse"></span>
+                <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
                 {avoidanceCount} distractions noted
               </span>
             </div>
             <div className="h-2 w-full bg-charcoal/5 rounded-full overflow-hidden flex">
               <div className="bg-[#8AAB84] h-full" style={{ width: `${efficiencyScore}%` }}></div>
-              <div className="bg-red-300 h-full" style={{ width: `${100 - efficiencyScore}%` }}></div>
+              <div className="bg-amber-300 h-full" style={{ width: `${100 - efficiencyScore}%` }}></div>
             </div>
           </div>
         </BentoCard>

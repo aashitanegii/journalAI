@@ -199,7 +199,8 @@ export default function CharacterArc() {
           </div>
         </div>
       ) : (
-        <div className="space-y-8 relative pl-8 border-l-2 border-dashed border-amber/30 pt-2">
+        <>
+          <div className={`space-y-8 relative pl-8 ${groupedWeeks.length > 1 ? 'border-l-2 border-dashed border-amber/30' : ''} pt-2`}>
           {groupedWeeks.map((week, idx) => {
             const eraName = eraNames[week.key] || getClientFallbackEra(week.items, idx)
             
@@ -271,7 +272,13 @@ export default function CharacterArc() {
             )
           })}
         </div>
-      )}
+        <div className="text-center pt-8 space-y-2 opacity-50 select-none">
+          <div className="text-[20px]">🌱</div>
+          <p className="text-[14px] font-serif italic text-charcoal">More chapters are being written...</p>
+          <p className="text-[11px] text-charcoal/80 opacity-80">Keep showing up. Your arc is growing.</p>
+        </div>
+      </>
+    )}
     </div>
   )
 }

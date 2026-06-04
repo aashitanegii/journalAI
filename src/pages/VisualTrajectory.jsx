@@ -175,7 +175,7 @@ export default function VisualTrajectory() {
   }
 
   return (
-    <div className="space-y-8 animate-fadeIn text-left max-w-xl mx-auto pt-4">
+    <div className="max-w-[800px] mx-auto px-6 space-y-8 animate-fadeIn text-left pt-4">
       <div className="space-y-2 text-left">
         <span className="font-handwritten text-xl text-amber leading-none block">Weekly Patterns</span>
         <div className="flex items-center gap-2 pt-1">
@@ -192,8 +192,8 @@ export default function VisualTrajectory() {
       <div className="space-y-8 pt-4">
         
         {/* Section 1: Mood Trend (LineChart) */}
-        <div className="bg-[#FAF9F6]/80 border border-charcoal/10 rounded-2xl p-5 space-y-3 shadow-xs">
-          <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/40 uppercase block">MOOD FLOW</span>
+        <div className="bg-white/75 backdrop-blur-md border border-charcoal/10 rounded-2xl p-5 space-y-3 shadow-sm shadow-[inset_0_0_15px_rgba(255,255,255,0.4)]">
+          <span className="text-[10px] font-bold tracking-[0.08em] text-charcoal/40 uppercase block">MOOD FLOW</span>
           <div className="h-44 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={moodTrend} margin={{ top: 10, right: 10, left: 10, bottom: 0 }}>
@@ -230,8 +230,8 @@ export default function VisualTrajectory() {
         </div>
 
         {/* Section 2: Consistency Bar (BarChart) */}
-        <div className="bg-[#FAF9F6]/80 border border-charcoal/10 rounded-2xl p-5 space-y-3 shadow-xs">
-          <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/40 uppercase block">JOURNALING RHYTHM (ENTRIES / WEEK)</span>
+        <div className="bg-white/75 backdrop-blur-md border border-charcoal/10 rounded-2xl p-5 space-y-3 shadow-sm shadow-[inset_0_0_15px_rgba(255,255,255,0.4)]">
+          <span className="text-[10px] font-bold tracking-[0.08em] text-charcoal/40 uppercase block">JOURNALING RHYTHM (ENTRIES / WEEK)</span>
           <div className="h-40 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={consistency} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
@@ -263,8 +263,8 @@ export default function VisualTrajectory() {
         </div>
 
         {/* Section 3: Identity Proof Growth (AreaChart) */}
-        <div className="bg-[#FAF9F6]/80 border border-charcoal/10 rounded-2xl p-5 space-y-3 shadow-xs">
-          <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/40 uppercase block">MOMENTS OF GROWTH (CUMULATIVE)</span>
+        <div className="bg-white/75 backdrop-blur-md border border-charcoal/10 rounded-2xl p-5 space-y-3 shadow-sm shadow-[inset_0_0_15px_rgba(255,255,255,0.4)]">
+          <span className="text-[10px] font-bold tracking-[0.08em] text-charcoal/40 uppercase block">MOMENTS OF GROWTH (CUMULATIVE)</span>
           <div className="h-44 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={proofGrowth} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
@@ -302,9 +302,9 @@ export default function VisualTrajectory() {
         </div>
 
         {/* Section 4: Dominant Emotional Themes (Horizontal Bar List) */}
-        <div className="bg-[#FAF9F6]/80 border border-charcoal/10 rounded-2xl p-5 space-y-4 shadow-xs text-left">
+        <div className="bg-white/75 backdrop-blur-md border border-charcoal/10 rounded-2xl p-5 space-y-4 shadow-sm shadow-[inset_0_0_15px_rgba(255,255,255,0.4)] text-left">
           <div>
-            <span className="text-[10px] font-bold tracking-[0.2em] text-charcoal/40 uppercase block">DOMINANT MOODS</span>
+            <span className="text-[10px] font-bold tracking-[0.08em] text-charcoal/40 uppercase block">DOMINANT MOODS</span>
             <p className="text-[10px] text-charcoal/50 font-light mt-0.5">Your most frequent moods recorded in your journal.</p>
           </div>
 
@@ -318,7 +318,7 @@ export default function VisualTrajectory() {
                 {/* Custom scrapbook-style progress bar */}
                 <div className="h-2 w-full bg-charcoal/5 rounded-full overflow-hidden">
                   <div 
-                    className="h-full bg-amber transition-all duration-500 rounded-full"
+                    className="h-full bg-[#C4A882] transition-all duration-500 rounded-full"
                     style={{ width: `${theme.percentage}%` }}
                   ></div>
                 </div>
