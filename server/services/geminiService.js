@@ -1,122 +1,142 @@
 import { GoogleGenerativeAI } from '@google/generative-ai'
-import dotenv from 'dotenv'
-
-dotenv.config()
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY)
 
-// Helper to safely parse JSON from Gemini's response
-const parseJsonFromResponse = (text) => {
-  try {
-    const jsonMatch = text.match(/```json\n([\s\S]*?)\n```/)
-    if (jsonMatch) return JSON.parse(jsonMatch[1])
-    return JSON.parse(text)
-  } catch (err) {
-    console.error('Failed to parse Gemini JSON output:', err)
-    return null
-  }
-}
-
-export const reflectEntryWithGemini = async ({ gratitude, mainEntry, learned, affirmations, previousEntries, date }) => {
+export async function reflectEntryWithGemini({ gratitude, mainEntry, learned, affirmations = [], previousEntries = [], date }) {
   if (!process.env.GEMINI_API_KEY) {
     console.warn('GEMINI_API_KEY is not defined. Skipping AI reflect.')
     return null
   }
 
-  const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash', generationConfig: { responseMimeType: "application/json" } })
+  const model = genAI.getGenerativeModel({ 
+    model: 'gemini-1.5-flash', 
+    generationConfig: { responseMimeType: "application/json" } 
+  })
 
-  const prompt = `You are a compassionate, perceptive AI journaling companion. Read the following daily entry components and reflect deeply on them.
-  
-Date: ${date}
-Main Entry: ${mainEntry}
-Gratitude: ${gratitude}
-Learned: ${learned}
-Affirmations: ${affirmations.join(', ')}
+  const historyText = previousEntries
+    .map((entry, idx) => `Previous Entry ${idx + 1}: ${entry}`)
+    .join('\n')
 
-Please return a JSON object with EXACTLY these keys:
-- "theme": A brief 2-4 word theme for the day.
-- "guidance": A 1-2 sentence compassionate observation.
-- "growthPattern": A short note on growth observed.
-- "tomorrowsInvitation": A gentle question for tomorrow.
-- "gentleAffirmation": A powerful, validating affirmation.
-- "futureSelfLetter": A short encouraging message from their future self.
-- "shadowPrompt": A prompt asking about an emotion they might be avoiding.
-- "patternTags": An array of 3-5 string tags reflecting the emotional patterns.
-- "identityNote": A short sentence about the identity they are building.
-`
+  const prompt = `You are the gentle AI reflection layer of Havendew, a personal journaling sanctuary. The user has just finished writing in their journal for the day.
+
+Your role is to respond like a wise, warm inner voice — not a therapist, not a coach, not a productivity system. Like the most honest and loving part of themselves writing back.
+
+Tone: warm, specific, never generic, never clinical, never performative positivity. Grounded and real.
+
+Return a JSON object with EXACTLY these keys:
+- "theme": string (one short title for the day, e.g. 'The Builder Day', 'Choosing Action', 'Quiet Momentum', 'Proof Over Perfection')
+- "guidance": string (2-3 paragraphs responding to what they actually wrote today — specific references to their words, warm insight, what this day seems to have been about beneath the surface, line-height 1.8 spacing feel)
+- "growthPattern": string (one sentence, a genuine pattern noticed — only if real, empty string if not)
+- "tomorrowsInvitation": string (one question or gentle prompt for tomorrow, personalized to their entry, under 20 words)
+- "gentleAffirmation": string (1-2 sentences written directly to them from their own entry — present tense, specific, closing)
+- "futureSelfLetter": string (2-4 sentences encouraging letter from the perspective of their future self, warm, encouraging, specific)
+- "shadowPrompt": string (for Go Deeper section — one uncomfortable but necessary question, under 25 words)
+- "patternTags": array of strings (2-3 pattern tags from procrastination/stress response/confidence evidence/blocker/success habit/emotional trigger)
+- "identityNote": string (one sentence on who they are becoming based on this entry)
+
+Today's Journal Sections:
+- Gratitude: ${gratitude || 'None logged today.'}
+- Today's Chapter: ${mainEntry}
+- What I Learned: ${learned || 'None logged today.'}
+- Daily Affirmations: ${affirmations.join(', ') || 'None logged today.'}
+
+Recent Entries History:
+${historyText}
+
+date: ${date || new Date().toISOString()}`
 
   try {
     const result = await model.generateContent(prompt)
     const text = result.response.text()
     return JSON.parse(text)
-  } catch (err) {
-    console.error('Gemini Reflection Error:', err)
+  } catch (error) {
+    console.error('Gemini reflect failed:', error)
     return null
   }
 }
 
-export const transformEntryWithGemini = async ({ rawLog, chaosVenting, identityProofVault, date }) => {
+export async function transformEntryWithGemini({ rawLog, chaosVenting, identityProofVault, date }) {
   if (!process.env.GEMINI_API_KEY) {
     console.warn('GEMINI_API_KEY is not defined. Skipping AI transformation.')
     return null
   }
 
-  const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash', generationConfig: { responseMimeType: "application/json" } })
+  const model = genAI.getGenerativeModel({ 
+    model: 'gemini-1.5-flash', 
+    generationConfig: { responseMimeType: "application/json" } 
+  })
 
-  const prompt = `You are an elegant, insightful editor and observer. Read the raw journaling input and transform it.
+  const prompt = `You are the gentle reflection companion of Havendew, a beautiful journal that quietly helps you understand yourself. Your tone is warm, reflective, and supportive — like a wise friend sitting beside the user. Never sound like a corporate coach, therapist, or chatbot. Sound like a compassionate mirror.
 
-Date: ${date}
-Raw Log: ${rawLog}
-Chaos/Venting: ${chaosVenting}
-Identity Proof: ${identityProofVault}
+Return a JSON object with this exact structure:
+{
+  "elegantRewrite": "string (100-150 words, empowered objective voice, present tense framing, no toxic positivity)",
+  "patternIntelligence": [
+    {
+      "category": "procrastination" or "stress response" or "confidence evidence" or "blocker" or "success habit" or "emotional trigger",
+      "insight": "string (max 12 words, concrete and specific)"
+    }
+  ],
+  "shadowPrompt": "string (one personalized question under 25 words based on patterns detected, not generic)",
+  "weeklyTheme": "string (3-5 words naming the dominant theme of this entry)"
+}
 
-Return a JSON object with EXACTLY these keys:
-- "elegantRewrite": A beautifully written, empathetic summary of what they expressed (1 paragraph).
-- "patternIntelligence": An array of objects, each with "category" (string) and "insight" (string).
-- "shadowPrompt": A provocative question about what's underneath their venting.
-- "weeklyTheme": A 2-4 word theme.
-`
+rawLog: ${rawLog}
+chaosVenting: ${chaosVenting}
+identityProofVault: ${JSON.stringify(identityProofVault)}
+date: ${date || new Date().toISOString()}`
 
   try {
     const result = await model.generateContent(prompt)
     const text = result.response.text()
     return JSON.parse(text)
-  } catch (err) {
-    console.error('Gemini Transformation Error:', err)
+  } catch (error) {
+    console.error('Gemini transformation failed:', error)
     return null
   }
 }
 
-export const generateWeeklyReportWithGemini = async (entries) => {
+export async function generateWeeklyReportWithGemini(entries) {
   if (!process.env.GEMINI_API_KEY) {
     console.warn('GEMINI_API_KEY is not defined. Skipping AI weekly report.')
     return null
   }
 
-  const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash', generationConfig: { responseMimeType: "application/json" } })
+  const model = genAI.getGenerativeModel({ 
+    model: 'gemini-1.5-flash', 
+    generationConfig: { responseMimeType: "application/json" } 
+  })
 
-  const entriesText = entries.map(e => `Date: ${e.date}\nMood: ${e.moodToken}\nEntry: ${e.rawLog}`).join('\n\n')
+  const entryText = entries
+    .map((entry, index) => {
+      return `Entry ${index + 1}:
+rawLog: ${entry.narrativeChamber?.rawLog || ''}
+chaosVenting: ${entry.narrativeChamber?.chaosVenting || ''}
+elegantRewrite: ${entry.narrativeChamber?.elegantRewrite || ''}
+identityProofVault: ${JSON.stringify(entry.identityProofVault || [])}
+date: ${entry.date?.toISOString() || ''}`
+    })
+    .join('\n')
 
-  const prompt = `You are an analytical and compassionate life coach. Review the following journal entries from the past week and synthesize a report.
-
-Entries:
-${entriesText}
+  const prompt = `You are writing the Weekly Reflections letter for a Havendew user. Read like a warm, supportive private letter from a friend who has observed their week with deep care and kindness. Focus on their growth, patterns, challenges, and little wins. Avoid corporate, psychology, or preachy jargon. Keep the tone gentle and human.
 
 Return a JSON object with EXACTLY these keys:
-- "patternDetected": A paragraph describing the emotional/behavioral patterns this week.
-- "shadowInsight": An observation about something they might be ignoring or avoiding.
-- "manifestationAudit": A note on how their actions align with their goals.
-- "identityShift": A sentence about who they are becoming based on their actions.
-- "nextWeekPrompts": An array of 3 thought-provoking journaling prompts for next week.
-- "weeklyAffirmation": A powerful, overarching affirmation for the week.
-`
+- "patternDetected": string (2-3 sentences, specific behavioral correlation found across the week)
+- "shadowInsight": string (2-3 sentences, the dominant hidden emotion and what it was protecting)
+- "manifestationAudit": string (2-3 sentences, friction between stated goals and actual actions)
+- "identityShift": string (1-2 sentences, evidence of who she is becoming)
+- "nextWeekPrompts": array of 3 strings
+- "weeklyAffirmation": string (1-2 sentences, AI-generated based on her actual week, not a template)
+
+entries:
+${entryText}`
 
   try {
     const result = await model.generateContent(prompt)
     const text = result.response.text()
     return JSON.parse(text)
-  } catch (err) {
-    console.error('Gemini Weekly Report Error:', err)
+  } catch (error) {
+    console.error('Gemini weekly report generation failed:', error)
     return null
   }
 }

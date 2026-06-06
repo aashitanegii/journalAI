@@ -1,33 +1,19 @@
-import mongoose from 'mongoose'
 import bcrypt from 'bcryptjs'
 import dotenv from 'dotenv'
 import { dbService } from './services/dbService.js'
 
 dotenv.config()
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/sovereign'
-
 async function runSeed() {
-  console.log('Connecting to database (checking MongoDB availability)...')
+  console.log('Starting seed process for Firestore...')
   
-  try {
-    await mongoose.connect(MONGODB_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-      serverSelectionTimeoutMS: 2000 // Fast fail
-    })
-    console.log('Successfully connected to MongoDB. Seeding in Mongoose mode.')
-  } catch (err) {
-    console.warn('\n[Database] MongoDB is offline. Seeding in Local JSON File mode.')
-  }
-
   // 1. Create or Find seed user
   const email = 'sovereign@example.com'
   let user = await dbService.findUserByEmail(email)
   
   if (user) {
     console.log('Seed user already exists. Cleaning all collections for this user...')
-    const userId = user._id || user.id
+    const userId = user.id
     await dbService.clearSeedData(userId)
   } else {
     console.log('Creating new seed user...')
@@ -39,7 +25,7 @@ async function runSeed() {
     })
     
     // Set some onboarding values
-    const userId = user._id || user.id
+    const userId = user.id
     await dbService.updateUserProfile(userId, {
       displayName: 'Sovereign',
       goals: ['Build premium code architecture', 'Maintain consistent recovery cycles', 'dissolve imposter comparisons'],
@@ -49,7 +35,7 @@ async function runSeed() {
     })
   }
 
-  const userId = user._id || user.id
+  const userId = user.id
 
   // 2. Generate 7 days of entries
   const sampleEntries = [
@@ -261,7 +247,7 @@ async function runSeed() {
     }
 
     const savedEntry = await dbService.saveEntry(userId, payload)
-    const entryId = savedEntry._id || savedEntry.id
+    const entryId = savedEntry.id
     
     // Save daily Reflection document
     await dbService.saveReflection(userId, entryId, {
@@ -304,11 +290,8 @@ async function runSeed() {
   console.log('\nSUCCESS: 7 days of Sovereign Entries, Reflections, Proofs, and Weekly Letter seeded successfully!')
   console.log(`Seed User: ${email}`)
   console.log(`Password: sovereign123`)
-
-  if (mongoose.connection && mongoose.connection.readyState === 1) {
-    await mongoose.connection.close()
-    console.log('Database connection closed.')
-  }
+  
+  process.exit(0)
 }
 
 runSeed().catch(err => {

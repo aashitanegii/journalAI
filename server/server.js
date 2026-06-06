@@ -12,7 +12,7 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-// Firebase initializes automatically on module import or first use.
+console.log('[Database] Firestore is active as primary database.')
 
 app.use('/api/auth', authRoutes)
 app.use('/api/sovereign', sovereignRoutes)

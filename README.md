@@ -84,7 +84,7 @@ Havendew is styled strictly around a **Dreamy Alabaster Parchment & Morning-Mist
 
 ### Backend
 *   **Server**: Node.js, Express
-*   **Database**: MongoDB (Mongoose schemas) + secure offline JSON fallback synchronizers
+*   **Database**: Firestore (Firebase Admin SDK) + secure offline JSON fallback synchronizers
 *   **AI Engine**: Google Gemini API (Wise, therapeutic, "inner-voice" behavioral reflections)
 
 ---
@@ -102,7 +102,6 @@ npm install
 
 # Configure environment variables (.env)
 # PORT=5000
-# MONGO_URI=your_mongodb_connection_string
 # GEMINI_API_KEY=your_gemini_api_key
 
 # Seed fresh 7-day high-fidelity database logs
