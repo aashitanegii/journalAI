@@ -2,10 +2,10 @@ import express from 'express'
 import auth from '../middleware/auth.js'
 import { dbService } from '../services/dbService.js'
 import {
-  transformEntryWithClaude,
-  reflectEntryWithClaude,
-  generateWeeklyReportWithClaude
-} from '../services/claudeService.js'
+  transformEntryWithGemini,
+  reflectEntryWithGemini,
+  generateWeeklyReportWithGemini
+} from '../services/geminiService.js'
 
 const router = express.Router()
 
@@ -85,7 +85,7 @@ router.get('/identity-score', auth, async (req, res) => {
 router.post('/reflect', auth, async (req, res) => {
   try {
     const { gratitude, mainEntry, learned, affirmations = [], previousEntries = [], date } = req.body
-    const result = await reflectEntryWithClaude({
+    const result = await reflectEntryWithGemini({
       gratitude,
       mainEntry,
       learned,
@@ -128,7 +128,7 @@ router.post('/reflect', auth, async (req, res) => {
 router.post('/transform', auth, async (req, res) => {
   try {
     const { rawLog, chaosVenting, identityProofVault, date } = req.body
-    const result = await transformEntryWithClaude({
+    const result = await transformEntryWithGemini({
       rawLog,
       chaosVenting,
       identityProofVault,
@@ -172,7 +172,7 @@ router.post('/weekly-report', auth, async (req, res) => {
     const userId = req.user._id || req.user.id
     const entries = await dbService.findEntriesInDateRange(userId, start, end, 7)
 
-    const report = await generateWeeklyReportWithClaude(entries)
+    const report = await generateWeeklyReportWithGemini(entries)
     if (!report) {
       return res.json({
         patternDetected: "You are building something real. The entries this week show someone showing up even when it was hard.",

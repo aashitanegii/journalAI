@@ -37,6 +37,21 @@ export default function AuthForm() {
     }
   }
 
+  const handleDemoLogin = async () => {
+    setError('')
+    setLoading(true)
+    try {
+      await login('demo@havendew.com', 'demo123')
+    } catch (err) {
+      try {
+        await register('Demo User', 'demo@havendew.com', 'demo123')
+      } catch (regErr) {
+        setError('Demo login failed. ' + regErr.message)
+      }
+    }
+    setLoading(false)
+  }
+
   return (
     <div className="min-h-screen bg-[#FAF9F6] px-4 py-16 flex flex-col justify-center items-center font-sans">
       <div className="w-full max-w-md bg-white/70 border border-white/90 shadow-glass rounded-3xl p-8 space-y-8 backdrop-blur-md">
@@ -107,6 +122,15 @@ export default function AuthForm() {
             ) : (
               mode === 'login' ? 'Log In' : 'Sign Up'
             )}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleDemoLogin}
+            disabled={loading}
+            className="w-full bg-amber/10 hover:bg-amber/20 text-amber text-xs font-bold tracking-[0.2em] uppercase py-4 rounded-xl transition-all transform active:scale-95 duration-200 mt-3 flex justify-center items-center"
+          >
+            {mode === 'login' ? 'Try Demo Account' : 'Sign Up With Demo'}
           </button>
         </form>
 

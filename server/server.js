@@ -3,7 +3,6 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import cors from 'cors'
 import dotenv from 'dotenv'
-import connectDB from './config/db.js'
 import authRoutes from './routes/auth.js'
 import sovereignRoutes from './routes/sovereign.js'
 
@@ -13,11 +12,7 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-try {
-  await connectDB()
-} catch (err) {
-  console.warn('[Database] Initial MongoDB connection refused. Server starting with local JSON database fallback enabled.')
-}
+// Firebase initializes automatically on module import or first use.
 
 app.use('/api/auth', authRoutes)
 app.use('/api/sovereign', sovereignRoutes)

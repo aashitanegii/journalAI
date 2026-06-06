@@ -42,7 +42,7 @@ Havendew is styled strictly around a **Dreamy Alabaster Parchment & Morning-Mist
 ### 3. Dynamic Post-Save Reflection Layer 🔮
 *   Appears with a smooth transition and scroll-focus upon saving.
 *   **Today's Theme 🌟**: Renders a large, italic, wise theme title.
-*   **Guidance From Today 🔮**: Soft borderless cream card detailing Claude's wise, "inner-voice" re-framing.
+*   **Guidance From Today 🔮**: Soft borderless cream card detailing Gemini's wise, "inner-voice" re-framing.
 *   **Tomorrow's Invitation ✨**: Ambient light amber invitation card.
 *   **Letter From Your Future Self 📜**: Espresso gold-bordered parchment letter encouraging you along the way.
 *   **Go Deeper Drawer**: Collapsible analysis revealing shadow prompts, cognitive pattern tags, and growth notes.
@@ -85,7 +85,7 @@ Havendew is styled strictly around a **Dreamy Alabaster Parchment & Morning-Mist
 ### Backend
 *   **Server**: Node.js, Express
 *   **Database**: MongoDB (Mongoose schemas) + secure offline JSON fallback synchronizers
-*   **AI Engine**: Anthropic Claude API (Wise, therapeutic, "inner-voice" behavioral reflections)
+*   **AI Engine**: Google Gemini API (Wise, therapeutic, "inner-voice" behavioral reflections)
 
 ---
 
@@ -103,7 +103,7 @@ npm install
 # Configure environment variables (.env)
 # PORT=5000
 # MONGO_URI=your_mongodb_connection_string
-# CLAUDE_API_KEY=your_anthropic_api_key
+# GEMINI_API_KEY=your_gemini_api_key
 
 # Seed fresh 7-day high-fidelity database logs
 node seed.js
