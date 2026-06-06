@@ -1,4 +1,6 @@
 import express from 'express'
+import path from 'path'
+import { fileURLToPath } from 'url'
 import cors from 'cors'
 import dotenv from 'dotenv'
 import connectDB from './config/db.js'
@@ -24,6 +26,16 @@ app.use('/api/reflect', sovereignRoutes)
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' })
+})
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
+// Serve frontend static files
+app.use(express.static(path.join(__dirname, 'dist')))
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'dist', 'index.html'))
 })
 
 app.use((err, req, res, next) => {
