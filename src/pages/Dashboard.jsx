@@ -20,7 +20,7 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
   // Fetch identity score on mount or entries update
   useEffect(() => {
     const fetchScore = async () => {
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+      const API_URL = import.meta.env.PROD ? '' : (import.meta.env.VITE_API_URL || 'http://localhost:5000')
       const storedToken = localStorage.getItem('sovereign_token')
       try {
         const res = await fetch(`${API_URL}/api/havendew/identity-score`, {
@@ -40,7 +40,7 @@ export default function Dashboard({ setActiveTab, onBeginEntry }) {
   // Fetch latest weekly report theme
   useEffect(() => {
     const fetchLatestReport = async () => {
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+      const API_URL = import.meta.env.PROD ? '' : (import.meta.env.VITE_API_URL || 'http://localhost:5000')
       const storedToken = localStorage.getItem('sovereign_token')
       try {
         const res = await fetch(`${API_URL}/api/reflect/weekly-report/latest`, {

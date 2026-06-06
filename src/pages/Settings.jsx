@@ -21,7 +21,7 @@ export default function Settings() {
   // Fetch identity score on mount
   useEffect(() => {
     const fetchScore = async () => {
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+      const API_URL = import.meta.env.PROD ? '' : (import.meta.env.VITE_API_URL || 'http://localhost:5000')
       const storedToken = localStorage.getItem('sovereign_token')
       try {
         const res = await fetch(`${API_URL}/api/havendew/identity-score`, {

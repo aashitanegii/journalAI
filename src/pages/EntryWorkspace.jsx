@@ -417,7 +417,7 @@ const REFLECTION_FALLBACK = {
         .slice(0, 3)
         .map(e => e.narrativeChamber?.rawLog || '')
 
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+      const API_URL = import.meta.env.PROD ? '' : (import.meta.env.VITE_API_URL || 'http://localhost:5000')
       const storedToken = localStorage.getItem('sovereign_token')
 
       try {
