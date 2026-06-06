@@ -64,15 +64,16 @@ export const dbService = {
   },
 
   createUser: async ({ name, email, password }) => {
+    const isDemo = email === 'demo@havendew.com'
     const newUser = {
       name,
       email,
       password,
-      displayName: name,
-      goals: [],
-      currentFocus: '',
-      biggestChallenge: '',
-      desiredIdentity: '',
+      displayName: isDemo ? 'Demo User' : name,
+      goals: isDemo ? ['Explore Havendew'] : [],
+      currentFocus: isDemo ? 'Checking out the app features' : '',
+      biggestChallenge: isDemo ? 'Finding a quiet moment' : '',
+      desiredIdentity: isDemo ? 'A mindful observer' : '',
       createdAt: new Date(),
       updatedAt: new Date()
     }
